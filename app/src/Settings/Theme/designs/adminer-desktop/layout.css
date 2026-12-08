@@ -686,6 +686,11 @@ body:has(input[name="auth[username]"]) .ad-versions a:hover {
 	text-decoration: underline;
 }
 
+/* Adminer's donation heart, beside its version: an emoji, nothing to underline. */
+body:has(input[name="auth[username]"]) .ad-versions #donation:hover {
+	text-decoration: none;
+}
+
 body:has(input[name="auth[username]"]) #content {
 	overflow: visible;
 	padding-bottom: 1.4rem;
