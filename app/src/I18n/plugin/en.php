@@ -162,6 +162,7 @@ return [
 	'mcp.agent_not_running' => 'Adminer Desktop is not running, or database access for agents is switched off in its settings. Open the app, log in, and switch it on under Settings > AI access, then ask again — the next call goes through without reconnecting.',
 	'mcp.agent_launch_off' => 'Adminer Desktop is closed. It can open itself for an agent, but that is switched off: ask the user to open the app, or to turn on "Open the app when an agent asks" under Settings > AI access. Do not reach the database another way.',
 	'mcp.agent_user_closed' => 'The user closed Adminer Desktop after it opened for an agent, so it will not open again by itself. Ask the user to open it; do not reach the database another way.',
+	'mcp.agent_launch_failed' => 'Adminer Desktop is closed and could not open itself for this call. Ask the user to open the app; do not reach the database another way.',
 	'mcp.agent_still_opening' => 'Adminer Desktop is opening, or has no saved login to sign in with. Ask again in a moment; if this repeats, ask the user to open the app and sign in.',
 	'mcp.agent_pick_connection' => 'Adminer Desktop is on no connection, so name one as connection. Signed in',
 	'mcp.agent_prod_needs_user' => 'Adminer Desktop was opened for an agent and nobody has used the window yet, so connections marked Prod are out of reach. Ask the user to bring the window to the front, then ask again.',

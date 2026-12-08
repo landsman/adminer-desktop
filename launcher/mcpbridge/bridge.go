@@ -92,7 +92,7 @@ type Bridge struct {
 
 	launch     func() error  // opens the app for a call that found it closed; nil where it cannot (launch_*.go)
 	launchWait time.Duration // how long a launched app has to come up, shorter in a test
-	launching  sync.Mutex    // one launch at a time within this bridge; launch.lock is the one across bridges
+	launching  chan struct{} // one launch at a time within this bridge, a channel so a cancelled call stops waiting; launch.lock is the one across bridges
 }
 
 // New is the bridge an agent spawns, on the launcher's own data dir whatever the environment
@@ -117,6 +117,7 @@ func NewIn(dir string) *Bridge {
 		idle:       callTimeout,
 		locale:     locale(),
 		launchWait: defaultLaunchWait,
+		launching:  make(chan struct{}, 1),
 	}
 }
 
@@ -300,7 +301,10 @@ func (b *Bridge) exchange(ctx context.Context, line string) (*string, outcome) {
 	if err != nil {
 		// Nobody behind a handshake that is still on disk: the app crashed or was killed, and that
 		// is a closed app as much as one with no handshake. One retry, once it is open again.
-		if _, live := b.reachable(ctx); live || b.launch == nil {
+		if b.launch == nil {
+			return failed(statusWindowClosed, "mcp.agent_window_closed")
+		}
+		if _, live := b.reachable(ctx); live {
 			return failed(statusWindowClosed, "mcp.agent_window_closed")
 		}
 		var why, id string

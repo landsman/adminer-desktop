@@ -117,6 +117,13 @@ class McpContext implements Context
 		@unlink($this->fix['data'] . '/mcp.json');
 	}
 
+	#[Given('AI access is on and may open the app')]
+	public function accessIsOnWithLaunch(): void
+	{
+		$this->writeSettings(['mcp' => true, 'mcp_launch' => true]);
+		@unlink($this->fix['data'] . '/mcp.json');
+	}
+
 	#[Given('AI access is on and allowed to write')]
 	public function accessIsOnWithWrites(): void
 	{

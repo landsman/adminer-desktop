@@ -84,10 +84,11 @@ class Endpoint {
 			// nothing to hold the session, and so no handshake at all.
 			$gate = Env::McpGate->get();
 			$token = Env::McpToken->get();
-			// The start screen too, once the session holds a saved login: a window the bridge opened
-			// for an agent shows it, and no one is there to pick a connection. A call then has to
-			// name one (answer()), so there is no target.
-			$reachable = $connected || $this->signedIn() !== [];
+			// The start screen too, once the session holds a saved login, but only with the launch
+			// switch on: a window the bridge opened for an agent shows it, and no one is there to
+			// pick a connection. Without the switch, leaving the connection still cuts the agent
+			// off, as it always has. A call then has to name one (answer()), so there is no target.
+			$reachable = $connected || ($this->settings->get(SettingKey::McpLaunch, false) === true && $this->signedIn() !== []);
 			$url = $gate !== false && $gate !== '' ? $this->url(['HTTP_HOST' => $gate] + $_SERVER, $reachable, \Adminer\ME) : null;
 			if ($url !== null && $token !== false && $token !== '') {
 				$this->report($this->cookie(), self::at($url));
@@ -243,10 +244,10 @@ class Endpoint {
 			if ($id === null) {
 				return null; // a notification, whatever its method
 			}
-			// The window is on no connection but holds saved logins: the start screen, as an app the
-			// bridge opened shows it. A call that names one runs there; one that does not is told
+			// The window is on no connection but holds saved logins, and the launch switch is on (as
+			// in serve()): the start screen, as an app the bridge opened shows it. A call that names one runs there; one that does not is told
 			// which it may name, instead of "log in again", which sent agents off to open a tunnel.
-			$signedIn = $this->signedIn();
+			$signedIn = $this->settings->get(SettingKey::McpLaunch, false) === true ? $this->signedIn() : [];
 			if ($signedIn !== []) {
 				try {
 					$elsewhere = $this->elsewhere($request);
@@ -313,6 +314,9 @@ class Endpoint {
 		}
 		$here = $this->connections?->current()?->key() ?? '';
 		$key = is_string($args['connection'] ?? null) && $args['connection'] !== '' ? $args['connection'] : $here;
+		if ($key === '') {
+			return null; // the start screen, and no connection named: answer() lists the ones to name
+		}
 		$database = is_string($args['database'] ?? null) && $args['database'] !== '' ? $args['database'] : ($key === $here ? \Adminer\DB : '');
 		if ($key === $here && $database === \Adminer\DB) {
 			return null;

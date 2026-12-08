@@ -36,21 +36,26 @@ func (b *Bridge) opened(ctx context.Context, message rpcMessage) (call, bool, st
 		return call{}, false, statusNotRunning, "mcp.agent_user_closed"
 	}
 	// One launch per bridge at a time: the other calls in flight wait here and find the app up.
-	b.launching.Lock()
-	defer b.launching.Unlock()
+	select {
+	case b.launching <- struct{}{}:
+		defer func() { <-b.launching }()
+	case <-ctx.Done():
+		return call{}, false, statusCancelled, "mcp.agent_still_opening"
+	}
 	if c, ok := b.reachable(ctx); ok {
 		return c, true, "", ""
 	}
 	switch b.claim(time.Now()) {
 	case claimed:
 		if err := b.launch(); err != nil {
-			return call{}, false, statusNotRunning, "mcp.agent_not_running"
+			// Nothing is opening, so nothing to wait for: the next call may try again.
+			os.Remove(filepath.Join(b.dir, launchLock)) //nolint:errcheck // a leftover only costs a minute
+			return call{}, false, statusNotRunning, "mcp.agent_launch_failed"
 		}
 	case refused:
 		return call{}, false, statusNotRunning, "mcp.agent_not_running"
 	case recent:
-		// Another bridge launched it moments ago, or a launch failed: wait for that one, never
-		// start a second.
+		// Another bridge launched it moments ago: wait for that one, never start a second.
 	}
 	deadline := time.NewTimer(b.launchWait)
 	defer deadline.Stop()

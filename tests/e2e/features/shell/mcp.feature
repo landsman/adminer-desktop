@@ -151,12 +151,20 @@ Feature: An agent reaching the databases this window is signed in to
     Then the answer is an error mentioning "read-only transaction"
     And no row named "mcp-prod-probe" survived
 
+  Scenario: The start screen writes no handshake unless the app may open for an agent
+    Given AI access is on
+    When the window goes back to the start screen
+    Then the handshake is retracted
+
   Scenario: On the start screen, as a launched app opens, a call names its connection
+    Given AI access is on and may open the app
     When the window goes back to the start screen
     Then a handshake is written that names no connection
     When an agent calls "list_tables"
     Then the answer is an error mentioning "name one as connection"
     And the answer mentions "pgsql|"
+    When an agent calls "list_tables" on database "demo"
+    Then the answer is an error mentioning "name one as connection"
     When an agent calls "list_databases" on the window's connection
     Then the answer mentions "demo"
 

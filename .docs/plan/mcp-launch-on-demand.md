@@ -8,6 +8,11 @@ What the code does differently from the plan below:
 - **No native notification yet.** It needs `UNUserNotificationCenter`, a permission prompt and a signed bundle. The window is not focused, and the bridge's log records the launch.
 - **No banner in the window.** The page cannot localise a CSS banner, and the window is the visible sign. Worth adding with the notification.
 - **"Used" means brought to the front** (`NSApplicationDidBecomeActiveNotification`), which an app opened with `open -g` never does on its own.
+- **One launch per bridge is a one-slot channel, not a singleflight.** The calls behind it wait, then find the app up. A cancelled call stops waiting.
+- **The lock holds only the pid.** Its modification time is the time, and the cooldown reads that. A failed `open` removes it, so the next call tries again.
+- **The start screen writes a handshake only with the launch switch on.** Without it, leaving the connection still cuts the agent off.
+- **The instructions line shipped first**, in [#281](https://github.com/landsman/adminer-desktop/pull/281), without *"the first call can take half a minute"*: the bridge waits for the app, so the agent never sees the delay as an answer.
+- **No change to the tool descriptions.** A call without a connection is answered with the names it may use, which reaches the agent when it needs it.
 
 ## Problem
 

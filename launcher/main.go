@@ -364,6 +364,10 @@ func main() {
 	}
 	stop := func() { stopProcessGroup(srv.Process); closeGate() }
 	defer stop()
+	// Twice, because a quit has two ways out: Cmd+Q ends inside AppKit (onTerminate), and closing
+	// the last window stops the run loop and returns from w.Run() with no WillTerminate. Both
+	// leave launch-stopped behind; doing it twice writes the same empty file.
+	defer agentQuit()
 	onTerminate(func() { agentQuit(); stop() })
 
 	// A kill(2) from the OS must not leak the server either.

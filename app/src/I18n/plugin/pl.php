@@ -147,6 +147,7 @@ return [
 	'mcp.agent_not_running' => 'Adminer Desktop nie działa albo dostęp agentów do bazy jest wyłączony w jego ustawieniach. Otwórz aplikację, zaloguj się i włącz go w Ustawienia > Dostęp AI, a potem zapytaj ponownie — następne wywołanie przejdzie bez ponownego łączenia.',
 	'mcp.agent_launch_off' => 'Adminer Desktop jest zamknięty. Może się otworzyć sam dla agenta, ale jest to wyłączone: poproś użytkownika, aby otworzył aplikację albo włączył „Otwieraj aplikację, gdy agent pyta” w Ustawienia > Dostęp AI. Nie łącz się z bazą inną drogą.',
 	'mcp.agent_user_closed' => 'Użytkownik zamknął Adminer Desktop po tym, jak otworzył się dla agenta, więc sam się już nie otworzy. Poproś użytkownika, aby go otworzył; nie łącz się z bazą inną drogą.',
+	'mcp.agent_launch_failed' => 'Adminer Desktop jest zamknięty i nie udało się go otworzyć dla tego wywołania. Poproś użytkownika, aby otworzył aplikację; nie łącz się z bazą inną drogą.',
 	'mcp.agent_still_opening' => 'Adminer Desktop się otwiera albo nie ma zapisanego logowania. Zapytaj ponownie za chwilę; jeśli to się powtarza, poproś użytkownika, aby otworzył aplikację i się zalogował.',
 	'mcp.agent_pick_connection' => 'Adminer Desktop nie jest na żadnym połączeniu, więc podaj jedno jako connection. Zalogowane',
 	'mcp.agent_prod_needs_user' => 'Adminer Desktop został otwarty dla agenta i nikt jeszcze nie użył okna, więc połączenia oznaczone Prod są poza zasięgiem. Poproś użytkownika, aby przeniósł okno na wierzch, i zapytaj ponownie.',

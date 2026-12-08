@@ -147,6 +147,7 @@ return [
 	'mcp.agent_not_running' => 'Adminer Desktop nu rulează sau accesul agenților la bază este dezactivat în setările sale. Deschideți aplicația, autentificați-vă și activați-l din Setări > Acces AI, apoi întrebați din nou — următorul apel trece fără reconectare.',
 	'mcp.agent_launch_off' => 'Adminer Desktop este închis. Se poate deschide singur pentru un agent, dar acest lucru este dezactivat: cereți utilizatorului să deschidă aplicația sau să activeze „Deschide aplicația când un agent întreabă” din Setări > Acces AI. Nu vă conectați la bază pe altă cale.',
 	'mcp.agent_user_closed' => 'Utilizatorul a închis Adminer Desktop după ce s-a deschis pentru un agent, deci nu se mai deschide singur. Cereți utilizatorului să îl deschidă; nu vă conectați la bază pe altă cale.',
+	'mcp.agent_launch_failed' => 'Adminer Desktop este închis și nu s-a putut deschide singur pentru acest apel. Cereți utilizatorului să deschidă aplicația; nu vă conectați la bază pe altă cale.',
 	'mcp.agent_still_opening' => 'Adminer Desktop se deschide sau nu are o autentificare salvată. Întrebați din nou peste puțin timp; dacă se repetă, cereți utilizatorului să deschidă aplicația și să se autentifice.',
 	'mcp.agent_pick_connection' => 'Adminer Desktop nu este pe nicio conexiune, deci numiți una ca connection. Autentificate',
 	'mcp.agent_prod_needs_user' => 'Adminer Desktop a fost deschis pentru un agent și nimeni nu a folosit încă fereastra, deci conexiunile marcate Prod nu sunt accesibile. Cereți utilizatorului să aducă fereastra în față, apoi întrebați din nou.',

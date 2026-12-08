@@ -104,6 +104,22 @@ func TestQuitAppIsNotReopened(t *testing.T) {
 }
 
 // Every agent session runs its own bridge, and each runs four calls at once: still one launch.
+// A failed open leaves no lock behind, or every call for a minute would wait on a launch that is
+// not happening; and the agent is told it failed, not that the feature is off.
+func TestFailedLaunchSaysSoAndFreesTheLock(t *testing.T) {
+	dir := t.TempDir()
+	settings(t, dir, map[string]any{"mcp": true, "mcp_launch": true})
+	b := NewIn(dir)
+	b.launch = func() error { return os.ErrNotExist }
+	text := said(t, b.Exchange(callTool()))
+	if !strings.Contains(text, "could not open") {
+		t.Errorf("not told the launch failed: %s", text)
+	}
+	if _, err := os.Lstat(filepath.Join(dir, launchLock)); err == nil {
+		t.Error("the lock outlived a launch that failed")
+	}
+}
+
 func TestManyCallsAndBridgesLaunchOnce(t *testing.T) {
 	dir := t.TempDir()
 	settings(t, dir, map[string]any{"mcp": true, "mcp_launch": true})

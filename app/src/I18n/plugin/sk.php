@@ -147,6 +147,7 @@ return [
 	'mcp.agent_not_running' => 'Adminer Desktop nebeží, alebo je v jeho nastaveniach vypnutý prístup agentov k databáze. Otvorte aplikáciu, prihláste sa a zapnite ho v Nastavenia > Prístup AI, potom sa opýtajte znovu — ďalšie volanie prejde bez nového pripojenia.',
 	'mcp.agent_launch_off' => 'Adminer Desktop je zatvorený. Vie sa pre agenta otvoriť sám, ale to je vypnuté: požiadajte používateľa, nech aplikáciu otvorí, alebo nech zapne „Otvoriť aplikáciu, keď sa agent pýta“ v Nastavenia > Prístup AI. K databáze sa nepripájajte inou cestou.',
 	'mcp.agent_user_closed' => 'Používateľ zatvoril Adminer Desktop potom, čo sa otvoril pre agenta, takže sa sám znova neotvorí. Požiadajte používateľa, nech ho otvorí; k databáze sa nepripájajte inou cestou.',
+	'mcp.agent_launch_failed' => 'Adminer Desktop je zatvorený a pre toto volanie sa ho nepodarilo otvoriť. Požiadajte používateľa, nech aplikáciu otvorí; k databáze sa nepripájajte inou cestou.',
 	'mcp.agent_still_opening' => 'Adminer Desktop sa otvára, alebo nemá uložené prihlásenie, ktorým by sa prihlásil. Opýtajte sa znova o chvíľu; ak sa to opakuje, požiadajte používateľa, nech aplikáciu otvorí a prihlási sa.',
 	'mcp.agent_pick_connection' => 'Adminer Desktop nie je na žiadnom spojení, uveďte preto jedno ako connection. Prihlásené',
 	'mcp.agent_prod_needs_user' => 'Adminer Desktop bol otvorený pre agenta a okno zatiaľ nikto nepoužil, preto sú spojenia označené Prod mimo dosahu. Požiadajte používateľa, nech okno prenesie do popredia, a opýtajte sa znova.',
