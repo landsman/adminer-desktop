@@ -47,8 +47,7 @@ foreach (array_keys($base) as $id) {
 Assert::contains('"download.save_title" = "Uložit export";', $cs);
 Assert::contains('"download.save_title" = "Save Export";', $en);
 
-// Multiline values escape to one physical line, so every entry stays a valid single statement.
-Assert::contains('\nApache-2.0', $cs);
+// Every entry stays a valid single statement on one physical line.
 foreach (explode("\n", trim($cs)) as $line) {
 	$line = trim($line);
 	if ($line !== "" && !str_starts_with($line, "/*")) {

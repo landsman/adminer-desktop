@@ -1,0 +1,25 @@
+/* Generated from app/src/I18n/native/*.php by app/cli/Command/I18n.php. Do not edit — edit the language files and run `make i18n`. */
+
+"menu.about" = "O aplikaci";
+"menu.settings" = "Nastavení…";
+"menu.open_logs" = "Otevřít logy";
+"menu.quit" = "Ukončit Adminer Desktop";
+"menu.edit" = "Úpravy";
+"menu.undo" = "Zpět";
+"menu.redo" = "Znovu";
+"menu.cut" = "Vyjmout";
+"menu.copy" = "Kopírovat";
+"menu.paste" = "Vložit";
+"menu.select_all" = "Vybrat vše";
+"menu.help" = "Nápověda";
+"menu.shortcuts" = "Zkratky";
+"menu.adminer_website" = "Web Admineru";
+"menu.github" = "adminer-desktop na GitHubu";
+"menu.report_issue" = "Nahlásit chybu";
+"dialog.ok" = "OK";
+"dialog.cancel" = "Zrušit";
+"download.save_title" = "Uložit export";
+"download.saved" = "Uloženo %@";
+"download.cancel_confirm" = "Zrušit toto stahování?";
+"download.cancel_button" = "Zrušit stahování";
+"download.keep" = "Pokračovat ve stahování";

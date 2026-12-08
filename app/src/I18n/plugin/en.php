@@ -19,6 +19,7 @@ return [
 	'settings.tab_theme' => 'Appearance',
 	'settings.tab_plugins' => 'Plugins',
 	'settings.tab_shortcuts' => 'Shortcuts',
+	'settings.tab_about' => 'About',
 	'settings.save' => 'Save',
 	'settings.close' => 'Cancel',
 	// The × in every modal's header (src/Assets/modal.latte): its accessible name and tooltip.
@@ -202,7 +203,17 @@ return [
 	'shortcuts.insert_next' => 'Save and insert the next row',
 	'shortcuts.field_up' => 'Move to the field above',
 	'shortcuts.field_down' => 'Move to the field below',
-	'shortcuts.search' => 'Search tables and databases',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Search tables, page sections and data',
+	// The About tab (src/Settings/about-panel.latte). FrankenPHP, webview and Latte are product names.
+	'about.intro' => 'Adminer Desktop wraps Adminer in an app that looks and behaves like a native macOS, Windows or Linux app, so it works the way the apps you already use do. It also adds what Adminer itself does not have, such as an MCP server for agents like Claude Code and Codex.',
+	'about.versions' => 'Versions',
+	'about.donate_text' => 'Adminer is the work of Jakub Vrána, and it is free. If it saves you time,',
+	'about.donate_link' => 'consider a voluntary contribution',
+	'about.built_on' => 'Built on',
+	'about.frankenphp' => 'Runs Adminer\'s PHP inside the app',
+	'about.webview' => 'The native window and its web view',
+	'about.latte' => 'Templates for the app\'s own screens',
 
 	// Search everywhere, on Shift twice (src/Search/). The kinds label each match.
 	'search.title' => 'Search',

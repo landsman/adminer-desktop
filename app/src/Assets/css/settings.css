@@ -153,6 +153,7 @@ dialog#desktop-settings p.message {
 #desktop-settings:has(#desktop-tab-plugins:checked) #desktop-panel-plugins,
 #desktop-settings:has(#desktop-tab-mcp:checked) #desktop-panel-mcp,
 #desktop-settings:has(#desktop-tab-shortcuts:checked) #desktop-panel-shortcuts,
+#desktop-settings:has(#desktop-tab-about:checked) #desktop-panel-about,
 #desktop-settings:has(#desktop-tab-themes:checked) #desktop-panel-themes {
 	display: block;
 }
@@ -516,6 +517,36 @@ dialog#desktop-settings .ad-settings-row p {
 
 #desktop-panels th {
 	padding-inline: var(--ad-settings-cell-px);
+}
+
+/* The About tab's credits (about-panel.latte): plain cells, no label to pad them, so padded as the
+   shortcuts' are; the name as wide as itself, the description the rest. */
+#desktop-panel-about td {
+	padding: 0.5em var(--ad-settings-cell-px);
+}
+
+#desktop-panel-about td:first-child {
+	width: 1%;
+	white-space: nowrap;
+}
+
+/* Short enough never to scroll, so its heads need not stick, nor their --bg shadow (above),
+   which would paint over the paragraph before them. */
+#desktop-panel-about thead {
+	position: static;
+}
+
+#desktop-panel-about thead th {
+	box-shadow: none;
+}
+
+/* One gap between every block, whatever adminer gives a p or a table. */
+#desktop-panel-about > :is(p, table) {
+	margin-block: 0;
+}
+
+#desktop-panel-about > :is(p, table) + :is(p, table) {
+	margin-top: 1.4em;
 }
 
 /* The radio or checkbox the row starts with sits outside any label, so nothing else holds it off

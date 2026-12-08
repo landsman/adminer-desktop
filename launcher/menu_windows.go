@@ -9,7 +9,6 @@ import "C"
 import (
 	"log"
 	"os/exec"
-	"strings"
 	"unsafe"
 )
 
@@ -47,21 +46,10 @@ func goMenuCommand(id C.int) {
 	case C.AD_MENU_ISSUES:
 		openURL(issuesURL)
 	case C.AD_MENU_ABOUT:
-		showAbout()
+		menuEval(evalOpenAbout)
 	}
 }
 
 func openURL(url string) {
 	_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
-}
-
-func showAbout() {
-	id := C.CString("about.credits")
-	defer C.free(unsafe.Pointer(id))
-	// In Go, because the positions are not something the C runtime's printf reads.
-	text := strings.NewReplacer("%1$s", adminerVersion, "%2$s", frankenphpVersion, "%3$s", version).
-		Replace(C.GoString(C.adMenuText(id)))
-	c := C.CString(text)
-	defer C.free(unsafe.Pointer(c))
-	C.adMenuAbout(menuWindow, c)
 }

@@ -100,10 +100,13 @@ class Connections {
 
 	/** At the foot of the login page beside the gear: which adminer and which adminer-desktop
 	* this is, each a link to what changed in it, opened in the browser (target=_blank, which the
-	* launcher hands over). Ours rather than adminer's .version, part of the logo's heading. */
+	* launcher hands over). Ours rather than adminer's .version, part of the logo's heading.
+	* Adminer's donation link goes beside its version: AdminerDesktop::donation() keeps it out of
+	* the signed-in footer, so this asks adminer's own class for it, title translated. */
 	function versions(): void {
 		Latte::engine()->render(__DIR__ . "/versions.latte", [
 			"adminer" => \Adminer\VERSION,
+			"donation" => (new \Adminer\Adminer)->donation(),
 			"desktop" => AppVersion::current(),
 		]);
 	}

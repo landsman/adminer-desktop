@@ -13,6 +13,7 @@ return [
 	'settings.tab_theme' => 'Aspect',
 	'settings.tab_plugins' => 'Pluginuri',
 	'settings.tab_shortcuts' => 'Comenzi rapide',
+	'settings.tab_about' => 'Despre',
 	'settings.save' => 'Salvează',
 	'settings.close' => 'Închide',
 	'modal.close' => 'Închide',
@@ -187,7 +188,17 @@ return [
 	'shortcuts.insert_next' => 'Salvează și inserează rândul următor',
 	'shortcuts.field_up' => 'Mergi la câmpul de deasupra',
 	'shortcuts.field_down' => 'Mergi la câmpul de dedesubt',
-	'shortcuts.search' => 'Caută tabele și baze de date',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Caută tabele, secțiuni ale paginii și date',
+	// The About tab (src/Settings/about-panel.latte). FrankenPHP, webview and Latte are product names.
+	'about.intro' => 'Adminer Desktop împachetează Adminer într-o aplicație care arată și se comportă ca o aplicație nativă pentru macOS, Windows sau Linux, așa că funcționează cum sunteți obișnuiți de la celelalte aplicații. În plus, adaugă ce nu are Adminer însuși, de exemplu un server MCP pentru agenți precum Claude Code și Codex.',
+	'about.versions' => 'Versiuni',
+	'about.donate_text' => 'Adminer este opera lui Jakub Vrána și este gratuit. Dacă vă economisește timp,',
+	'about.donate_link' => 'luați în considerare o contribuție voluntară',
+	'about.built_on' => 'Construit pe',
+	'about.frankenphp' => 'Rulează PHP-ul lui Adminer în aplicație',
+	'about.webview' => 'Fereastra nativă și vizualizarea ei web',
+	'about.latte' => 'Șabloane pentru ecranele proprii ale aplicației',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Caută',

@@ -9,13 +9,14 @@ Feature: The window without a title bar
     And the window has no title bar
     And I am logged in
 
-  Scenario: A table's actions are icon buttons in the toolbar, and its search opens the search box
+  Scenario: A table's actions are icon buttons in the toolbar, and its search lists what it finds
     When I open the "users" table
     Then the page's "Select data, Show structure, Alter table, New item" are buttons in the toolbar
     And no list of links is left under the title
     And the toolbar's controls fit beside the path
     When I click the toolbar's search
-    Then the search box is open
+    And I type "pro"
+    Then the toolbar's search lists "Process list"
 
   Scenario: A schema's actions are icon buttons in the toolbar too
     When I open the database
@@ -62,7 +63,7 @@ Feature: The window without a title bar
 
   Scenario: A click on the band above a dialog that closes on a click outside closes it, without moving the window
     When I open the "users" table
-    And I click the toolbar's search
+    And I press Shift twice
     Then the search box is open
     When I click the backdrop in the toolbar's band
     Then the search box is closed

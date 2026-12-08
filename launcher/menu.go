@@ -20,6 +20,7 @@ const (
 	// another dialog.
 	evalOpenSettings  = "window.adminer?.page?.openSettings?.()"
 	evalOpenShortcuts = "window.adminer?.page?.openShortcuts?.()"
+	evalOpenAbout     = "window.adminer?.page?.openAbout?.()"
 )
 
 // openApp switches the window and remembers the choice, so the next launch reopens

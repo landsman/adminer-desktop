@@ -44,3 +44,8 @@ Feature: The keyboard shortcuts tab
     When I open the edit form for "users" row 1
     And I press "?" in the first field
     Then the settings dialog is closed
+
+  Scenario: The app menu's About opens settings on the About tab
+    When I open the "users" table
+    And the About menu item is chosen
+    Then the About tab names Adminer's version and asks for a contribution to its author

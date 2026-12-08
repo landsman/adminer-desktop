@@ -52,18 +52,25 @@ function helpShortcut(e) {
 }
 
 /**
- * Open settings on the shortcuts tab; the mac Help menu calls this too (menu_darwin.go). With
+ * Open settings on one tab; the menus call this too (menu_darwin.go, menu_windows.go). With
  * settings already open it only switches the tab, so the menu item never looks dead.
+ *
+ * @param {string} name
  */
-window.adminer.page.openShortcuts = () => {
-	const tab = document.querySelector("#desktop-tab-shortcuts");
-	if (!tab || document.querySelector("dialog[open]:not(#desktop-settings)")) {
+const openSettingsTab = (name) => {
+	const tab = document.querySelector(`#desktop-tab-${name}`);
+	if (
+		!(tab instanceof HTMLInputElement) ||
+		document.querySelector("dialog[open]:not(#desktop-settings)")
+	) {
 		return;
 	}
 	// Checked before opening: the tabs are radios, so this is the whole of switching to it.
 	tab.checked = true;
 	window.adminer.page.openDialog("desktop-settings");
 };
+window.adminer.page.openShortcuts = () => openSettingsTab("shortcuts");
+window.adminer.page.openAbout = () => openSettingsTab("about");
 
 addEventListener("keydown", helpShortcut);
 

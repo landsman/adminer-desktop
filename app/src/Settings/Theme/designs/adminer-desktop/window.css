@@ -124,8 +124,9 @@
 .ad-frameless #content #breadcrumb {
 	height: var(--ad-titlebar-h);
 	margin-bottom: 0.25rem;
-	/* The search ends Mail's inset off the window's edge, as the sidebar's rows do off theirs. */
-	padding-inline-end: var(--ad-side-inset);
+	/* The search ends as far off the window's edge as off its top, as Mail's does: the band's
+	   height less the field's (.ad-toolbar's 36px), halved. */
+	padding-inline-end: calc((var(--ad-titlebar-h) - 36px) / 2);
 	border-bottom: 1px solid transparent;
 	transition: border-color 0.2s ease;
 	background: color-mix(in srgb, var(--ad-panel) 60%, transparent);
@@ -600,10 +601,102 @@
 	mask: url("icons/search.svg") center / contain no-repeat;
 }
 
+/* Adminer's ⌘K search (jump.js), in the button's place and drawn as it was: the icon a mask in
+   currentcolor, so it follows the scheme. Its list hangs from the field's end, inside the window,
+   and reads as Spotlight's (css/search.css). */
+.ad-frameless .ad-toolbar #jump {
+	position: relative;
+	color: color-mix(in srgb, var(--fg) 82%, transparent);
+}
+
+.ad-frameless .ad-toolbar #jump::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: 0 auto 0 13px;
+	width: 15px;
+	height: 15px;
+	margin: auto 0;
+	background: currentcolor;
+	-webkit-mask: url("icons/search.svg") center / contain no-repeat;
+	mask: url("icons/search.svg") center / contain no-repeat;
+	pointer-events: none;
+}
+
+.ad-frameless .ad-toolbar #jump input[type="search"] {
+	box-sizing: border-box;
+	width: 16rem;
+	height: var(--ad-toolbar-h);
+	padding: 0 14px 0 36px;
+	border: 0;
+	border-radius: calc(var(--ad-toolbar-h) / 2);
+	background: var(--ad-glass-bg);
+	-webkit-backdrop-filter: var(--ad-glass-filter);
+	backdrop-filter: var(--ad-glass-filter);
+	box-shadow: var(--ad-glass-shadow);
+	font-size: 14px;
+	color: var(--fg);
+}
+
+.ad-frameless .ad-toolbar #jump input[type="search"]::placeholder {
+	color: color-mix(in srgb, var(--fg) 60%, transparent);
+}
+
+.ad-frameless .ad-toolbar #jump input[type="search"]:hover {
+	background: var(--bg);
+}
+
+/* Focused, as AppKit draws a toolbar search field: the capsule stays as it is and the system's
+   focus ring goes round it, in the accent colour set in System Settings. `auto` is what makes
+   WebKit draw the native ring, following the radius, over adminer's and forms.css's. */
+.ad-frameless .ad-toolbar #jump input[type="search"]:focus {
+	border: 0;
+	background: var(--ad-glass-bg);
+	outline: auto 4px -webkit-focus-ring-color;
+	outline-offset: 0;
+}
+
+.ad-frameless .ad-toolbar #jump-list {
+	inset-inline-end: 0;
+	top: calc(100% + 6px);
+	min-width: 24rem;
+	padding: 0.3em 0;
+	border: 1px solid var(--ad-border);
+	border-radius: 10px;
+	background: var(--bg);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+	list-style: none;
+	font-size: 14px;
+}
+
+.ad-frameless .ad-toolbar #jump-list li {
+	gap: 0.3em;
+	padding: 0.15em 0.6em;
+}
+
+.ad-frameless .ad-toolbar #jump-list li[aria-selected="true"] {
+	background: color-mix(in srgb, var(--fg) 8%, var(--bg));
+}
+
+.ad-frameless .ad-toolbar #jump-list a {
+	color: var(--fg);
+	text-decoration: none;
+}
+
+.ad-frameless .ad-toolbar #jump-list :is(.jump-action, small) {
+	color: var(--ad-fg-quiet);
+	font-size: 12px;
+}
+
+.ad-frameless .ad-toolbar #jump-list .current {
+	background: color-mix(in srgb, var(--fg) 12%, var(--bg));
+	color: var(--fg);
+}
+
 /* A narrow window has room for the title and the actions, not the search too; Shift Shift stays.
    The actions close up. */
 @media (max-width: 800px) {
-	.ad-frameless .ad-toolbar-search {
+	.ad-frameless :is(.ad-toolbar-search, .ad-toolbar #jump) {
 		display: none;
 	}
 

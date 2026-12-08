@@ -358,6 +358,13 @@ class AdminerDesktop extends Adminer\Plugin {
 		return substr((string) preg_replace('~\b(username|db|ns)=[^&]*&~', '', Adminer\ME), 0, -1) ?: ".";
 	}
 
+	/** No donation link beside Logout: adminer puts it in a footer our theme does not show. It sits
+	* beside adminer's version on the start screen instead (Connections::versions()).
+	*/
+	function donation(): string {
+		return "";
+	}
+
 	/** Adminer's sidebar, with ours ahead of it: the activity indicator (busy.js moves it out), the
 	* settings dialog, the search box once logged in (and the editor of a connection just added)
 	* and, on the login page, the versions beside its gear and the dialogs that edit the saved

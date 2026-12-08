@@ -13,6 +13,7 @@ return [
 	'settings.tab_theme' => 'Darstellung',
 	'settings.tab_plugins' => 'Plugins',
 	'settings.tab_shortcuts' => 'Tastenkürzel',
+	'settings.tab_about' => 'Über',
 	'settings.save' => 'Speichern',
 	'settings.close' => 'Schließen',
 	'modal.close' => 'Schließen',
@@ -187,7 +188,17 @@ return [
 	'shortcuts.insert_next' => 'Speichern und nächste Zeile einfügen',
 	'shortcuts.field_up' => 'Zum Feld darüber',
 	'shortcuts.field_down' => 'Zum Feld darunter',
-	'shortcuts.search' => 'Tabellen und Datenbanken suchen',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Tabellen, Seitenabschnitte und Daten suchen',
+	// The About tab (src/Settings/about-panel.latte). FrankenPHP, webview and Latte are product names.
+	'about.intro' => 'Adminer Desktop verpackt Adminer in eine App, die wie eine native App für macOS, Windows oder Linux aussieht und sich so verhält, also so funktioniert, wie Sie es von anderen Apps gewohnt sind. Dazu kommt, was Adminer selbst nicht hat, etwa ein MCP-Server für Agenten wie Claude Code und Codex.',
+	'about.versions' => 'Versionen',
+	'about.donate_text' => 'Adminer ist das Werk von Jakub Vrána und kostenlos. Wenn er Ihnen Zeit spart,',
+	'about.donate_link' => 'erwägen Sie eine freiwillige Spende',
+	'about.built_on' => 'Aufgebaut auf',
+	'about.frankenphp' => 'Führt das PHP von Adminer in der App aus',
+	'about.webview' => 'Das native Fenster und seine Webansicht',
+	'about.latte' => 'Vorlagen für die eigenen Ansichten der App',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Suchen',

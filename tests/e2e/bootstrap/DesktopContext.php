@@ -3110,6 +3110,44 @@ class DesktopContext implements Context
 		}
 	}
 
+	/** What the app menu's About runs (menu_darwin.go, menu_windows.go). */
+	#[When('the About menu item is chosen')]
+	public function aboutMenu(): void
+	{
+		$this->page->evaluate(
+			// language=JavaScript
+			'() => window.adminer?.page?.openAbout?.()',
+		);
+		$this->page->waitForFunction(
+			// language=JavaScript
+			"() => document.querySelector('#desktop-settings').open",
+		);
+	}
+
+	#[Then('the About tab names Adminer\'s version and asks for a contribution to its author')]
+	public function aboutTab(): void
+	{
+		$panel = $this->page->locator(
+			// language=JQuery-CSS
+			'#desktop-panel-about',
+		);
+		if (!$panel->isVisible()) {
+			throw new RuntimeException('the settings dialog is not on the About tab');
+		}
+		$text = $panel->innerText();
+		$version = (string) $this->page->evaluate(
+			// language=JavaScript
+			"() => document.querySelector('#desktop-panel-about a[href*=\"adminer/releases\"]')?.textContent",
+		);
+		if (!preg_match('~^\d+\.\d+~', $version) || !str_contains($text, 'Jakub Vrána')) {
+			throw new RuntimeException("the About tab reads:\n$text");
+		}
+		$panel->locator(
+			// language=JQuery-CSS
+			'a[href="https://www.adminer.org/donation/"]',
+		)->waitFor(['state' => 'visible', 'timeout' => 2000]);
+	}
+
 	// ── search everywhere ───────────────────────────────────────────────────────────────────
 
 	/** Back to back, well inside the 300 ms search.js allows between them. */
@@ -3212,13 +3250,44 @@ class DesktopContext implements Context
 		}
 	}
 
+	/** Adminer's own ⌘K search, which the toolbar carries in place of a button. */
 	#[When('I click the toolbar\'s search')]
 	public function clickToolbarSearch(): void
 	{
 		$this->page->locator(
 			// language=JQuery-CSS
-			'#breadcrumb .ad-toolbar',
-		)->getByRole('button', ['name' => 'Search'])->click();
+			'#breadcrumb .ad-toolbar #jump',
+		)->getByRole('combobox', ['name' => 'Search'])->click();
+	}
+
+	/** What jump.js lists under the field: each row's first link, its name or its section. Drawn,
+	 * which the toolbar's band would hide if it clipped the list. */
+	#[Then('the toolbar\'s search lists :items')]
+	public function toolbarSearchLists(string $items): void
+	{
+		$wanted = array_map('trim', explode(',', $items));
+		try {
+			// Results come in as adminer's jump.js finds them, so wait for them rather than read once.
+			$this->page->waitForFunction(
+				// language=JavaScript
+				"(wanted) => {
+					const list = document.querySelector('#breadcrumb .ad-toolbar #jump-list');
+					if (!list || list.getBoundingClientRect().height < 20) {
+						return false;
+					}
+					const shown = [...list.querySelectorAll('li > :first-child')].map((e) => e.textContent.trim());
+					return wanted.every((w) => shown.includes(w));
+				}",
+				$wanted,
+				['timeout' => 5000],
+			);
+		} catch (\Throwable) {
+			$shown = (string) $this->page->evaluate(
+				// language=JavaScript
+				"() => document.querySelector('#breadcrumb .ad-toolbar #jump-list')?.innerText ?? 'no list'",
+			);
+			throw new RuntimeException("the toolbar's search lists:\n$shown\nnot $items");
+		}
 	}
 
 	#[Then('the search box is closed')]
@@ -3289,7 +3358,7 @@ class DesktopContext implements Context
 			'settings gear' => '#desktop-gear',
 			'toolbar' => '#breadcrumb .ad-toolbar',
 			'path' => '#breadcrumb .ad-breadcrumb-current',
-			'search' => '#breadcrumb .ad-toolbar-search',
+			'search' => '#breadcrumb .ad-toolbar #jump',
 			'path bar' => '#ad-pathbar',
 		];
 		$names = array_map('trim', explode(',', $controls));
