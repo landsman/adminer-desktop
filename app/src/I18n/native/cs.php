@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 return [
 	// Menu bar.
-	'menu.about' => 'O aplikaci Adminer Desktop',
+	'menu.about' => 'O aplikaci',
 	'menu.settings' => 'Nastavení…',
 	'menu.open_logs' => 'Otevřít logy',
 	'menu.quit' => 'Ukončit Adminer Desktop',
@@ -25,7 +25,6 @@ return [
 	'menu.report_issue' => 'Nahlásit chybu',
 
 	// About panel credits. %1$@ verze Admineru, %2$@ verze FrankenPHP, %3$@ verze aplikace.
-	'about.credits' => "Adminer %1\$@ — Jakub Vrána a přispěvatelé\nApache-2.0 / GPL-2.0 · https://www.adminer.org\n\nBěhové prostředí: FrankenPHP %2\$@ (Caddy + PHP)\nMIT · https://frankenphp.dev\n\nadminer-desktop %3\$@ — MIT\nhttps://github.com/landsman/adminer-desktop\n\nTato aplikace Adminer nijak neupravuje. Stáhne oficiální vydání v pevně dané verzi, ověří jeho kontrolní součet a spustí ho v nativním okně.",
 
 	// JavaScript alert/confirm/prompt buttons.
 	'dialog.ok' => 'OK',

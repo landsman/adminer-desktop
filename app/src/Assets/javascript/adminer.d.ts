@@ -34,6 +34,8 @@ interface AdminerPage {
 	openSettings(): void;
 	/** Open settings on the shortcuts tab, unless another dialog is up (shortcuts.js). */
 	openShortcuts(): void;
+	/** Open settings on the About tab, unless another dialog is up (shortcuts.js). */
+	openAbout(): void;
 	/** A brief confirmation (toast.js). */
 	toast(message: string): void;
 	/** Open the table search (search.js), on a page that has it. */

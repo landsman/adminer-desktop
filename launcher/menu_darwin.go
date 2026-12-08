@@ -142,6 +142,9 @@ func goMenuSettings() { menuEval(evalOpenSettings) }
 //export goMenuShortcuts
 func goMenuShortcuts() { menuEval(evalOpenShortcuts) }
 
+//export goMenuAbout
+func goMenuAbout() { menuEval(evalOpenAbout) }
+
 //export goMenuLogs
 func goMenuLogs() {
 	// `open` on the directory, not the file: a .log has no reliable default handler, but
@@ -229,9 +232,5 @@ func installDownloads(window unsafe.Pointer) {
 
 func installMenu(_ unsafe.Pointer, navigate, eval func(string), baseURL, logDir string) {
 	menuNavigate, menuEval, menuBaseURL, menuLogDir = navigate, eval, baseURL, logDir
-	v, a, f := C.CString(version), C.CString(adminerVersion), C.CString(frankenphpVersion)
-	defer C.free(unsafe.Pointer(v))
-	defer C.free(unsafe.Pointer(a))
-	defer C.free(unsafe.Pointer(f))
-	C.installMenu(v, a, f)
+	C.installMenu()
 }

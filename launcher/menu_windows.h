@@ -13,6 +13,4 @@ enum {
 };
 
 int adMenuInstall(void *hwnd); // 1 when the menu was attached
-const char *adMenuText(const char *id);
-void adMenuAbout(void *hwnd, const char *text);
 void adMenuClose(void *hwnd);

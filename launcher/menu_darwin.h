@@ -1,7 +1,7 @@
 // Declarations only. The implementation lives in menu_darwin.m, because cgo compiles
 // its preamble into several translation units and an @implementation there ends up
 // duplicated at link time.
-void installMenu(const char *version, const char *adminerVersion, const char *frankenphpVersion);
+void installMenu(void);
 // Calls goAppWillTerminate when the app quits through terminate:, which never returns to Go.
 void watchTermination(void);
 // Calls goAppDidBecomeActive each time the app becomes the active one.

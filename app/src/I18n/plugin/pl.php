@@ -13,6 +13,7 @@ return [
 	'settings.tab_theme' => 'Wygląd',
 	'settings.tab_plugins' => 'Wtyczki',
 	'settings.tab_shortcuts' => 'Skróty',
+	'settings.tab_about' => 'O aplikacji',
 	'settings.save' => 'Zapisz',
 	'settings.close' => 'Zamknij',
 	'modal.close' => 'Zamknij',
@@ -189,6 +190,15 @@ return [
 	'shortcuts.field_down' => 'Przejdź do pola niżej',
 	'shortcuts.search' => 'Spotlight',
 	'shortcuts.jump' => 'Szukaj tabel, sekcji strony i danych',
+	// The About tab (src/Settings/about-panel.latte). FrankenPHP, webview and Latte are product names.
+	'about.intro' => 'Adminer Desktop opakowuje Adminera w aplikację, która wygląda i działa jak natywna aplikacja dla macOS, Windows lub Linuksa, więc działa tak, jak przywykłeś w innych aplikacjach. Dodaje też to, czego sam Adminer nie ma, na przykład serwer MCP dla agentów takich jak Claude Code i Codex.',
+	'about.versions' => 'Wersje',
+	'about.donate_text' => 'Adminer to dzieło Jakuba Vrány i jest darmowy. Jeśli oszczędza Ci czas, rozważ dobrowolne wsparcie.',
+	'about.donate_link' => 'Wesprzyj Jakuba',
+	'about.built_on' => 'Zbudowany na',
+	'about.frankenphp' => 'Uruchamia PHP Adminera wewnątrz aplikacji',
+	'about.webview' => 'Natywne okno i jego widok WWW',
+	'about.latte' => 'Szablony własnych ekranów aplikacji',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Szukaj',

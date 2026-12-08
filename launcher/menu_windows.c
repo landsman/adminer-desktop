@@ -85,12 +85,4 @@ int adMenuInstall(void *hwnd) {
 	return webviewProc && SetMenu((HWND)hwnd, bar);
 }
 
-const char *adMenuText(const char *id) { return adTr(id); }
-
-void adMenuAbout(void *hwnd, const char *text) {
-	wchar_t *wide = wideText(text);
-	MessageBoxW((HWND)hwnd, wide, L"Adminer Desktop", MB_OK | MB_ICONINFORMATION);
-	free(wide);
-}
-
 void adMenuClose(void *hwnd) { PostMessageW((HWND)hwnd, WM_CLOSE, 0, 0); }

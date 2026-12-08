@@ -1,0 +1,23 @@
+{* The About tab of the settings dialog, where the About menu item opens settings: what the app is,
+	which versions these are, what it is built on, and a word for supporting adminer's author. Read-only. *}
+{var $desktop = \Desktop\AppVersion::current()}
+<p>{t('about.intro')}</p>
+<table class="odds">
+	<thead><tr><th colspan="2">{t('about.versions')}</th></tr></thead>
+	<tbody>
+		<tr><td>Adminer</td><td><a href="https://github.com/vrana/adminer/releases" target="_blank" rel="noopener">{\Adminer\VERSION}</a></td></tr>
+		<tr n:if="$desktop"><td>Adminer Desktop</td><td><a href="{$desktop->url()}" target="_blank" rel="noopener" title="{$desktop->describe}">{$desktop->label()}</a></td></tr>
+	</tbody>
+</table>
+<table class="odds">
+	<thead><tr><th colspan="2">{t('about.built_on')}</th></tr></thead>
+	<tbody>
+		<tr><td><a href="https://frankenphp.dev/" target="_blank" rel="noopener">FrankenPHP</a></td><td>{t('about.frankenphp')}</td></tr>
+		<tr><td><a href="https://github.com/webview/webview" target="_blank" rel="noopener">webview</a></td><td>{t('about.webview')}</td></tr>
+		<tr><td><a href="https://latte.nette.org/" target="_blank" rel="noopener">Latte</a></td><td>{t('about.latte')}</td></tr>
+	</tbody>
+</table>
+<p>
+	{t('about.donate_text')}
+	<a href="https://www.adminer.org/donation/" target="_blank" rel="noopener">{t('about.donate_link')} ❤️</a>
+</p>

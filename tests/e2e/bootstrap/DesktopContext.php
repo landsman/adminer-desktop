@@ -3110,6 +3110,44 @@ class DesktopContext implements Context
 		}
 	}
 
+	/** What the app menu's About runs (menu_darwin.go, menu_windows.go). */
+	#[When('the About menu item is chosen')]
+	public function aboutMenu(): void
+	{
+		$this->page->evaluate(
+			// language=JavaScript
+			'() => window.adminer?.page?.openAbout?.()',
+		);
+		$this->page->waitForFunction(
+			// language=JavaScript
+			"() => document.querySelector('#desktop-settings').open",
+		);
+	}
+
+	#[Then('the About tab names Adminer\'s version and asks for a contribution to its author')]
+	public function aboutTab(): void
+	{
+		$panel = $this->page->locator(
+			// language=JQuery-CSS
+			'#desktop-panel-about',
+		);
+		if (!$panel->isVisible()) {
+			throw new RuntimeException('the settings dialog is not on the About tab');
+		}
+		$text = $panel->innerText();
+		$version = (string) $this->page->evaluate(
+			// language=JavaScript
+			"() => document.querySelector('#desktop-panel-about a[href*=\"adminer/releases\"]')?.textContent",
+		);
+		if (!preg_match('~^\d+\.\d+~', $version) || !str_contains($text, 'Jakub Vrána')) {
+			throw new RuntimeException("the About tab reads:\n$text");
+		}
+		$panel->locator(
+			// language=JQuery-CSS
+			'a[href="https://www.adminer.org/donation/"]',
+		)->waitFor(['state' => 'visible', 'timeout' => 2000]);
+	}
+
 	// ── search everywhere ───────────────────────────────────────────────────────────────────
 
 	/** Back to back, well inside the 300 ms search.js allows between them. */

@@ -6,15 +6,13 @@ void goMenuAdminer(void);
 void goMenuEditor(void);
 void goMenuSettings(void);
 void goMenuShortcuts(void);
+void goMenuAbout(void);
 void goMenuLogs(void);
 void goMenuAdminerSite(void);
 void goMenuRepo(void);
 void goMenuIssues(void);
 void goAppWillTerminate(void);
 void goAppDidBecomeActive(void);
-
-static NSString *aboutVersion = nil;
-static NSString *aboutCredits = nil;
 
 // NSMenuItem is target-action, not blocks, so reaching Go needs an object with real
 // selectors on it. This class is the whole bridge.
@@ -40,18 +38,9 @@ static NSString *aboutCredits = nil;
 - (void)openRepo:(id)sender { goMenuRepo(); }
 - (void)openIssues:(id)sender { goMenuIssues(); }
 
-// The standard About panel, not a window of our own: it already renders a version, a
-// scrollable credits field and the app icon, and it looks like every other mac app.
-- (void)openAbout:(id)sender {
-	[NSApp activateIgnoringOtherApps:YES];
-	[NSApp orderFrontStandardAboutPanelWithOptions:@{
-		@"ApplicationName": @"Adminer Desktop",
-		@"ApplicationVersion": aboutVersion,
-		// Blank, or the panel appends its own build number after ours.
-		@"Version": @"",
-		@"Credits": [[NSAttributedString alloc] initWithString:aboutCredits],
-	}];
-}
+// The About tab of the page's settings, where the versions and the credits are, as Shortcuts
+// opens its own tab: one place to keep them, translated with the rest of the page.
+- (void)openAbout:(id)sender { goMenuAbout(); }
 @end
 
 // Retained for the process lifetime: NSMenu does not own its items' targets, and a
@@ -76,17 +65,7 @@ void watchActivation(void) {
 		object:nil queue:nil usingBlock:^(NSNotification *n) { goAppDidBecomeActive(); }];
 }
 
-void installMenu(const char *version, const char *adminerVersion, const char *frankenphpVersion) {
-	aboutVersion = [NSString stringWithUTF8String:version];
-	// Assembled here rather than in Go so that every user-visible string in the app lives
-	// in Localizable.strings and a translator has exactly one file to work with.
-	// Short key, unlike the menu items: a multi-line format string makes a poor key, and
-	// en.lproj always ships so there is nothing to fall back to.
-	aboutCredits = [NSString stringWithFormat:NSLocalizedString(@"about.credits", nil),
-		[NSString stringWithUTF8String:adminerVersion],
-		[NSString stringWithUTF8String:frankenphpVersion],
-		[NSString stringWithUTF8String:version]];
-
+void installMenu(void) {
 	// macOS titles the application menu from the process name, not from any NSMenu title
 	// we set. Unbundled that name is the executable, so the menu would read
 	// "adminer-desktop". Setting it here fixes the bundle and `make run` alike.

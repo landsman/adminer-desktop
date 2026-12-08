@@ -13,6 +13,7 @@ return [
 	'settings.tab_theme' => 'Vzhľad',
 	'settings.tab_plugins' => 'Pluginy',
 	'settings.tab_shortcuts' => 'Skratky',
+	'settings.tab_about' => 'O aplikácii',
 	'settings.save' => 'Uložiť',
 	'settings.close' => 'Zavrieť',
 	'modal.close' => 'Zavrieť',
@@ -189,6 +190,15 @@ return [
 	'shortcuts.field_down' => 'Prejsť na pole nižšie',
 	'shortcuts.search' => 'Spotlight',
 	'shortcuts.jump' => 'Hľadať tabuľky, sekcie stránky a dáta',
+	// The About tab (src/Settings/about-panel.latte). FrankenPHP, webview and Latte are product names.
+	'about.intro' => 'Adminer Desktop balí Adminer do aplikácie, ktorá vyzerá a správa sa ako natívna aplikácia pre macOS, Windows alebo Linux, takže funguje tak, ako ste pri ostatných aplikáciách zvyknutí. Navyše pridáva, čo samotný Adminer nemá, napríklad MCP server pre agentov ako Claude Code a Codex.',
+	'about.versions' => 'Verzie',
+	'about.donate_text' => 'Adminer je dielo Jakuba Vrányho a je zadarmo. Ak vám šetrí čas, zvážte dobrovoľný príspevok.',
+	'about.donate_link' => 'Podporiť Jakuba',
+	'about.built_on' => 'Postavené na',
+	'about.frankenphp' => 'Spúšťa PHP Admineru vnútri aplikácie',
+	'about.webview' => 'Natívne okno a jeho webový pohľad',
+	'about.latte' => 'Šablóny vlastných obrazoviek aplikácie',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Hľadať',
