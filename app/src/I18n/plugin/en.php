@@ -208,8 +208,8 @@ return [
 	// The About tab (src/Settings/about-panel.latte). FrankenPHP, webview and Latte are product names.
 	'about.intro' => 'Adminer Desktop wraps Adminer in an app that looks and behaves like a native macOS, Windows or Linux app, so it works the way the apps you already use do. It also adds what Adminer itself does not have, such as an MCP server for agents like Claude Code and Codex.',
 	'about.versions' => 'Versions',
-	'about.donate_text' => 'Adminer is the work of Jakub Vrána, and it is free. If it saves you time, consider a voluntary contribution.',
-	'about.donate_link' => 'Support Jakub',
+	'about.donate_text' => 'Adminer is the work of Jakub Vrána, and it is free. If it saves you time,',
+	'about.donate_link' => 'consider a voluntary contribution',
 	'about.built_on' => 'Built on',
 	'about.frankenphp' => 'Runs Adminer\'s PHP inside the app',
 	'about.webview' => 'The native window and its web view',

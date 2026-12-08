@@ -530,18 +530,23 @@ dialog#desktop-settings .ad-settings-row p {
 	white-space: nowrap;
 }
 
-/* Clear of the sticky thead's shadow, which paints the dialog's padding above it in --bg
-   (above); a pixel more between the tables, as the shortcuts' have. */
-#desktop-panel-about > p:first-child {
-	margin-bottom: calc(var(--ad-dialog-padding-block) + var(--ad-panel-gap));
+/* Short enough never to scroll, so its heads need not stick, nor their --bg shadow (above),
+   which would paint over the paragraph before them. */
+#desktop-panel-about thead {
+	position: static;
 }
 
-#desktop-panel-about table + table {
-	margin-top: calc(var(--ad-dialog-padding-block) + 1px);
+#desktop-panel-about thead th {
+	box-shadow: none;
 }
 
-#desktop-panel-about table + p {
-	margin-top: calc(2 * var(--ad-panel-gap));
+/* One gap between every block, whatever adminer gives a p or a table. */
+#desktop-panel-about > :is(p, table) {
+	margin-block: 0;
+}
+
+#desktop-panel-about > :is(p, table) + :is(p, table) {
+	margin-top: 1.4em;
 }
 
 /* The radio or checkbox the row starts with sits outside any label, so nothing else holds it off
