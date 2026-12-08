@@ -134,12 +134,18 @@ class Endpoint {
 
 	/** The two cookies that unlock this session: its id, and adminer_key, which the passwords in
 	* it are encrypted with. Nothing else is needed to borrow it, adminer_permanent included.
+	*
+	* The id is session_id(), not the cookie the request came with: restoring saved logins from
+	* adminer_permanent regenerates it, and the old one holds none of them. A window the user
+	* drives reports the new id on its next page; one an agent opened shows one page and no more.
 	*/
 	private function cookie(): string {
 		$pairs = [];
-		foreach ([(string) session_name(), 'adminer_key'] as $name) {
-			if (isset($_COOKIE[$name]) && is_string($_COOKIE[$name])) {
-				$pairs[] = rawurlencode($name) . '=' . rawurlencode($_COOKIE[$name]);
+		$id = session_id();
+		$values = [(string) session_name() => $id !== false && $id !== '' ? $id : ($_COOKIE[session_name()] ?? null), 'adminer_key' => $_COOKIE['adminer_key'] ?? null];
+		foreach ($values as $name => $value) {
+			if (is_string($value)) {
+				$pairs[] = rawurlencode((string) $name) . '=' . rawurlencode($value);
 			}
 		}
 		return implode('; ', $pairs);

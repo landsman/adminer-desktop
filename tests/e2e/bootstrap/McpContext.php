@@ -449,6 +449,23 @@ class McpContext implements Context
 		$this->callWith($tool, ['connection' => implode('|', ['pgsql', (string) $this->fix['database'], E2E_AGENT])]);
 	}
 
+	/** An app starting afresh: WebKit keeps adminer_permanent across a restart, and neither the
+	 * session nor adminer_key, which last only as long as the app. Adminer restores the logins on
+	 * the first page, under a session id it regenerates, and that one page is all an app the
+	 * bridge opened ever shows. */
+	#[When('the app starts again with the password saved, and shows the start screen')]
+	public function appRestartsWithSavedLogin(): void
+	{
+		$this->logIn(E2E_AGENT, E2E_DATABASE, permanent: true);
+		$saved = $this->cookies['adminer_permanent'] ?? '';
+		if ($saved === '') {
+			throw new RuntimeException('logging in with the password saved set no adminer_permanent cookie');
+		}
+		$this->cookies = ['adminer_permanent' => $saved];
+		@unlink($this->fix['data'] . '/mcp.json');
+		$this->get((string) $this->fix['base']);
+	}
+
 	/** What an app the bridge opened shows: no connection picked, the saved logins in the session. */
 	#[When('the window goes back to the start screen')]
 	public function windowOnStartScreen(): void
@@ -1265,7 +1282,7 @@ class McpContext implements Context
 
 	/** Log in with curl on the demo server, keeping the cookies — the same borrow the bridge
 	 * performs. Every login of the fixture shares the driver's password. */
-	private function logIn(string $username, string $database): void
+	private function logIn(string $username, string $database, bool $permanent = false): void
 	{
 		/** @var array<string, mixed> $driver */
 		$driver = $this->fix['driver'];
@@ -1280,7 +1297,7 @@ class McpContext implements Context
 				'username' => $username,
 				'password' => (string) $driver['password'],
 				'db' => $database,
-			],
+			] + ($permanent ? ['permanent' => '1'] : []),
 			'token' => $token[1] ?? '',
 		]), follow: true);
 		if (!str_contains($after, 'Logout') && !str_contains($after, 'logout=1')) {

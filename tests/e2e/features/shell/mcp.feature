@@ -168,6 +168,13 @@ Feature: An agent reaching the databases this window is signed in to
     When an agent calls "list_databases" on the window's connection
     Then the answer mentions "demo"
 
+  Scenario: An app started afresh lends the session its saved logins were restored into
+    Given AI access is on and may open the app
+    When the app starts again with the password saved, and shows the start screen
+    Then a handshake is written that names no connection
+    When an agent calls "list_databases" on the window's connection
+    Then the answer mentions "demo"
+
   Scenario: A window an agent opened stays read-only with writes allowed, until it is used
     Given AI access is on and allowed to write
     And the window was opened by an agent, and nobody has used it yet
