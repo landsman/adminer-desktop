@@ -187,7 +187,8 @@ return [
 	'shortcuts.insert_next' => 'Zapisz i wstaw następny wiersz',
 	'shortcuts.field_up' => 'Przejdź do pola wyżej',
 	'shortcuts.field_down' => 'Przejdź do pola niżej',
-	'shortcuts.search' => 'Szukaj tabel i baz danych',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Szukaj tabel, sekcji strony i danych',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Szukaj',

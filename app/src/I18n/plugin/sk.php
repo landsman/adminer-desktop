@@ -187,7 +187,8 @@ return [
 	'shortcuts.insert_next' => 'Uložiť a vložiť ďalší riadok',
 	'shortcuts.field_up' => 'Prejsť na pole vyššie',
 	'shortcuts.field_down' => 'Prejsť na pole nižšie',
-	'shortcuts.search' => 'Hľadať tabuľky a databázy',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Hľadať tabuľky, sekcie stránky a dáta',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Hľadať',

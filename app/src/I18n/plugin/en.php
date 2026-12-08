@@ -202,7 +202,8 @@ return [
 	'shortcuts.insert_next' => 'Save and insert the next row',
 	'shortcuts.field_up' => 'Move to the field above',
 	'shortcuts.field_down' => 'Move to the field below',
-	'shortcuts.search' => 'Search tables and databases',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Search tables, page sections and data',
 
 	// Search everywhere, on Shift twice (src/Search/). The kinds label each match.
 	'search.title' => 'Search',

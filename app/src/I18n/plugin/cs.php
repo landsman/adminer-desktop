@@ -187,7 +187,8 @@ return [
 	'shortcuts.insert_next' => 'Uložit a vložit další řádek',
 	'shortcuts.field_up' => 'Přejít na pole výš',
 	'shortcuts.field_down' => 'Přejít na pole níž',
-	'shortcuts.search' => 'Hledat tabulky a databáze',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Hledat tabulky, sekce stránky a data',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Hledat',

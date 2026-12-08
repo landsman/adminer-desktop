@@ -36,6 +36,7 @@ class Shortcuts {
 				['shortcuts.help', [[Key::Shift, '?']], null],
 				['shortcuts.settings', [self::SETTINGS], null],
 				['shortcuts.search', [[[Key::Shift], [Key::Shift]]], null],
+				['shortcuts.jump', [[Key::Mod, 'K']], null], // adminer's own, jump.js
 				['shortcuts.reload', [[Key::Mod, 'R'], ['F5']], null],
 				['shortcuts.close', [[Key::Escape]], null],
 				['shortcuts.adminer', [[Key::Mod, '1']], [Os::Mac]],

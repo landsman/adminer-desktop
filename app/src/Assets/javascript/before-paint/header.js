@@ -266,6 +266,14 @@
 		historySteps(breadcrumb);
 		toolbar = document.createElement("div");
 		toolbar.className = "ad-toolbar";
+		// Adminer's own ⌘K search where Mail has its search field: it finds the page's sections and
+		// searches the data too, which ours does not. Shift Shift still opens ours, for now.
+		const jump = document.querySelector("#jump");
+		if (jump) {
+			toolbar.append(jump);
+			breadcrumb.append(toolbar);
+			return;
+		}
 		const search = document.createElement("button");
 		search.type = "button";
 		search.className = "ad-toolbar-search";
@@ -355,7 +363,7 @@
 					?.textContent.trim() || "Sort";
 			sort.setAttribute("aria-label", sort.title);
 			// Between the page's actions and the search.
-			toolbar.querySelector(".ad-toolbar-search")?.before(sort);
+			toolbar.querySelector(".ad-toolbar-search, #jump")?.before(sort);
 			sortDone = true;
 		}
 		// The sidebar's actions on the pickers' row rather than one of their own below it: the

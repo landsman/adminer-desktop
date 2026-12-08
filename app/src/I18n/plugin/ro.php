@@ -187,7 +187,8 @@ return [
 	'shortcuts.insert_next' => 'Salvează și inserează rândul următor',
 	'shortcuts.field_up' => 'Mergi la câmpul de deasupra',
 	'shortcuts.field_down' => 'Mergi la câmpul de dedesubt',
-	'shortcuts.search' => 'Caută tabele și baze de date',
+	'shortcuts.search' => 'Spotlight',
+	'shortcuts.jump' => 'Caută tabele, secțiuni ale paginii și date',
 
 	// Search everywhere, on Shift twice (src/Search/).
 	'search.title' => 'Caută',

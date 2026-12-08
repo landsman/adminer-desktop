@@ -3212,13 +3212,35 @@ class DesktopContext implements Context
 		}
 	}
 
+	/** Adminer's own ⌘K search, which the toolbar carries in place of a button. */
 	#[When('I click the toolbar\'s search')]
 	public function clickToolbarSearch(): void
 	{
 		$this->page->locator(
 			// language=JQuery-CSS
-			'#breadcrumb .ad-toolbar',
-		)->getByRole('button', ['name' => 'Search'])->click();
+			'#breadcrumb .ad-toolbar #jump',
+		)->getByRole('combobox', ['name' => 'Search'])->click();
+	}
+
+	/** What jump.js lists under the field: each row's first link, its name or its section. Drawn,
+	 * which the toolbar's band would hide if it clipped the list. */
+	#[Then('the toolbar\'s search lists :items')]
+	public function toolbarSearchLists(string $items): void
+	{
+		$list = $this->page->locator(
+			// language=JQuery-CSS
+			'#breadcrumb .ad-toolbar #jump-list',
+		);
+		$list->waitFor(['state' => 'visible']);
+		$box = (array) $list->boundingBox();
+		$shown = array_map('trim', $list->locator(
+			// language=JQuery-CSS
+			'li > :first-child',
+		)->allTextContents());
+		$wanted = array_map('trim', explode(',', $items));
+		if (array_diff($wanted, $shown) !== [] || ($box['height'] ?? 0) < 20) {
+			throw new RuntimeException("the toolbar's search lists " . json_encode($shown) . ' in ' . json_encode($box) . ", not $items");
+		}
 	}
 
 	#[Then('the search box is closed')]
@@ -3289,7 +3311,7 @@ class DesktopContext implements Context
 			'settings gear' => '#desktop-gear',
 			'toolbar' => '#breadcrumb .ad-toolbar',
 			'path' => '#breadcrumb .ad-breadcrumb-current',
-			'search' => '#breadcrumb .ad-toolbar-search',
+			'search' => '#breadcrumb .ad-toolbar #jump',
 			'path bar' => '#ad-pathbar',
 		];
 		$names = array_map('trim', explode(',', $controls));
