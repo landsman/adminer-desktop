@@ -245,8 +245,9 @@ class Endpoint {
 				return null; // a notification, whatever its method
 			}
 			// The window is on no connection but holds saved logins, and the launch switch is on (as
-			// in serve()): the start screen, as an app the bridge opened shows it. A call that names one runs there; one that does not is told
-			// which it may name, instead of "log in again", which sent agents off to open a tunnel.
+			// in serve()): the start screen, as an app the bridge opened shows it. A call that names
+			// one runs there; one that does not is told which it may name, instead of "log in
+			// again", which sent agents off to open a tunnel.
 			$signedIn = $this->settings->get(SettingKey::McpLaunch, false) === true ? $this->signedIn() : [];
 			if ($signedIn !== []) {
 				try {
