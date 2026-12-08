@@ -89,6 +89,10 @@ type Bridge struct {
 	pruned atomic.Value  // the UTC day prune() last ran for, so it runs once a day, not per call
 	idle   time.Duration // callTimeout, shorter in a test
 	locale string
+
+	launch     func() error  // opens the app for a call that found it closed; nil where it cannot (launch_*.go)
+	launchWait time.Duration // how long a launched app has to come up, shorter in a test
+	launching  chan struct{} // one launch at a time within this bridge, a channel so a cancelled call stops waiting; launch.lock is the one across bridges
 }
 
 // New is the bridge an agent spawns, on the launcher's own data dir whatever the environment
@@ -102,15 +106,18 @@ func New(logs string) *Bridge {
 	}
 	b := NewIn(dir)
 	b.logs = logs
+	b.launch = openApp()
 	return b
 }
 
 // NewIn is for a caller that already knows where the app keeps its state.
 func NewIn(dir string) *Bridge {
 	return &Bridge{
-		dir:    dir,
-		idle:   callTimeout,
-		locale: locale(),
+		dir:        dir,
+		idle:       callTimeout,
+		locale:     locale(),
+		launchWait: defaultLaunchWait,
+		launching:  make(chan struct{}, 1),
 	}
 }
 
@@ -282,14 +289,37 @@ func (b *Bridge) exchange(ctx context.Context, line string) (*string, outcome) {
 
 	call, ok := b.handshake()
 	if !ok {
-		return failed(statusNotRunning, "mcp.agent_not_running")
+		var why, id string
+		if call, ok, why, id = b.opened(ctx, message); !ok {
+			return failed(why, id)
+		}
 	}
 	status, body, err := b.post(ctx, call, line)
 	if errors.Is(err, errTimedOut) {
 		return failed(statusTimeout, "mcp.agent_timed_out")
 	}
 	if err != nil {
-		return failed(statusWindowClosed, "mcp.agent_window_closed")
+		// Nobody behind a handshake that is still on disk: the app crashed or was killed, and that
+		// is a closed app as much as one with no handshake. One retry, once it is open again.
+		if b.launch == nil {
+			return failed(statusWindowClosed, "mcp.agent_window_closed")
+		}
+		if _, live := b.reachable(ctx); live {
+			return failed(statusWindowClosed, "mcp.agent_window_closed")
+		}
+		var why, id string
+		if call, ok, why, id = b.opened(ctx, message); !ok {
+			if why == statusNotRunning && id == "mcp.agent_not_running" {
+				return failed(statusWindowClosed, "mcp.agent_window_closed")
+			}
+			return failed(why, id)
+		}
+		if status, body, err = b.post(ctx, call, line); err != nil {
+			if errors.Is(err, errTimedOut) {
+				return failed(statusTimeout, "mcp.agent_timed_out")
+			}
+			return failed(statusWindowClosed, "mcp.agent_window_closed")
+		}
 	}
 	// Adminer redirects to its login page when the session behind the handshake has expired, and
 	// the gate answers 403 once it has no session to lend: say that, whatever the body. Any other

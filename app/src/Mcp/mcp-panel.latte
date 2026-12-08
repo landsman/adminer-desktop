@@ -12,6 +12,7 @@
 	bool $enabled,
 	bool $write,
 	bool $whole,
+	?bool $launch,
 	string $os,
 	array $commands,
 	array $status,
@@ -36,6 +37,14 @@
 	keyed off the checkbox itself (.ad-mcp-when-on), not by $enabled: $enabled is what was saved,
 	and the panel has to follow the box as it is ticked, before anyone presses Save. *}
 <div class="ad-mcp-when-on">
+
+{* Null off macOS, where the bridge cannot open the app. *}
+<p n:if="$launch !== null">
+	<input type="checkbox" name="mcp_launch" value="1" id="desktop-mcp-launch" n:attr="checked: $launch">
+	<label for="desktop-mcp-launch">{$desktop->t('mcp.launch_enable')}</label>
+</p>
+
+<p n:if="$launch !== null" class="ad-mcp-note">{$desktop->t('mcp.launch_note')}</p>
 
 {* Its own decision, and its own line: reading your database and rewriting it are not the same
 	permission, so ticking the first must not quietly grant the second. *}

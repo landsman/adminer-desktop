@@ -54,8 +54,9 @@ class Endpoint {
 		$this->connections = $connections;
 		// Never on a connection marked Prod, whatever the setting says: the agent picks its own
 		// connection now, and one switch should not reach every database the user is signed in to.
+		// Nor in a window an agent opened that the user has not touched: the launch was not consent.
 		$allowed = (bool) $settings->get(SettingKey::McpWrite, false);
-		$write = $allowed && $connections?->current()?->environment !== Environment::Prod;
+		$write = $allowed && !self::agentWindow() && $connections?->current()?->environment !== Environment::Prod;
 		$whole = (bool) $settings->get(SettingKey::McpWholeValues, false);
 		// The description takes the setting itself, not $write: it covers every connection the agent
 		// may name, and states the Prod exception in words.
@@ -83,10 +84,15 @@ class Endpoint {
 			// nothing to hold the session, and so no handshake at all.
 			$gate = Env::McpGate->get();
 			$token = Env::McpToken->get();
-			$url = $gate !== false && $gate !== '' ? $this->url(['HTTP_HOST' => $gate] + $_SERVER, $connected, \Adminer\ME) : null;
+			// The start screen too, once the session holds a saved login, but only with the launch
+			// switch on: a window the bridge opened for an agent shows it, and no one is there to
+			// pick a connection. Without the switch, leaving the connection still cuts the agent
+			// off, as it always has. A call then has to name one (answer()), so there is no target.
+			$reachable = $connected || ($this->settings->get(SettingKey::McpLaunch, false) === true && $this->signedIn() !== []);
+			$url = $gate !== false && $gate !== '' ? $this->url(['HTTP_HOST' => $gate] + $_SERVER, $reachable, \Adminer\ME) : null;
 			if ($url !== null && $token !== false && $token !== '') {
 				$this->report($this->cookie(), self::at($url));
-				$this->handshake->write($url, $token, $this->target(), (string) Env::McpSocket->get());
+				$this->handshake->write($url, $token, $connected ? $this->target() : '', (string) Env::McpSocket->get());
 			}
 			return null;
 		}
@@ -128,15 +134,37 @@ class Endpoint {
 
 	/** The two cookies that unlock this session: its id, and adminer_key, which the passwords in
 	* it are encrypted with. Nothing else is needed to borrow it, adminer_permanent included.
+	*
+	* The id is session_id(), not the cookie the request came with: restoring saved logins from
+	* adminer_permanent regenerates it, and the old one holds none of them. A window the user
+	* drives reports the new id on its next page; one an agent opened shows one page and no more.
 	*/
 	private function cookie(): string {
 		$pairs = [];
-		foreach ([(string) session_name(), 'adminer_key'] as $name) {
-			if (isset($_COOKIE[$name]) && is_string($_COOKIE[$name])) {
-				$pairs[] = rawurlencode($name) . '=' . rawurlencode($_COOKIE[$name]);
+		$id = session_id();
+		$values = [(string) session_name() => $id !== false && $id !== '' ? $id : ($_COOKIE[session_name()] ?? null), 'adminer_key' => $_COOKIE['adminer_key'] ?? null];
+		foreach ($values as $name => $value) {
+			if (is_string($value)) {
+				$pairs[] = rawurlencode((string) $name) . '=' . rawurlencode($value);
 			}
 		}
 		return implode('; ', $pairs);
+	}
+
+	/** Whether this window is one an agent opened, and the user has not used yet: the launcher
+	* writes the file on `-agent` and removes it once the app is brought to the front
+	* (launcher/agent.go). Read per request, because that can happen at any moment.
+	*/
+	static function agentWindow(): bool {
+		$dir = Env::DataDir->get();
+		return is_string($dir) && $dir !== '' && file_exists("$dir/agent-window");
+	}
+
+	/** The saved connections the session holds a password for.
+	* @return list<Connection>
+	*/
+	private function signedIn(): array {
+		return array_values(array_filter($this->connections?->saved() ?? [], fn(Connection $c) => $c->signedIn));
 	}
 
 	/** The absolute URL to record, or null when there is nothing worth recording.
@@ -222,10 +250,24 @@ class Endpoint {
 			if ($id === null) {
 				return null; // a notification, whatever its method
 			}
-			return (string) json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => [
-				'content' => [['type' => 'text', 'text' => Strings::t('mcp.agent_not_connected')]],
-				'isError' => true,
-			]]);
+			// The window is on no connection but holds saved logins, and the launch switch is on (as
+			// in serve()): the start screen, as an app the bridge opened shows it. A call that names
+			// one runs there; one that does not is told which it may name, instead of "log in
+			// again", which sent agents off to open a tunnel.
+			$signedIn = $this->settings->get(SettingKey::McpLaunch, false) === true ? $this->signedIn() : [];
+			if ($signedIn !== []) {
+				try {
+					$elsewhere = $this->elsewhere($request);
+					if ($elsewhere !== null) {
+						return $this->forward(...$elsewhere);
+					}
+					$names = array_map(fn(Connection $c) => $c->key() . ' (' . $c->title() . ')', $signedIn);
+					return self::toolError($id, Strings::t('mcp.agent_pick_connection') . ': ' . implode(', ', $names));
+				} catch (McpError $e) {
+					return self::toolError($id, $e->getMessage());
+				}
+			}
+			return self::toolError($id, Strings::t('mcp.agent_not_connected'));
 		}
 		try {
 			// A database adminer could not open still renders a page, and this hook with it, on
@@ -241,13 +283,24 @@ class Endpoint {
 			if ($elsewhere !== null) {
 				return $this->forward(...$elsewhere);
 			}
+			// Prod is read-only for an agent, not out of its reach; with nobody at the machine it is.
+			// Here, where the call runs: a forwarded one is checked by the request it lands on.
+			$method = is_array($request) ? ($request['method'] ?? '') : '';
+			if ($method === 'tools/call' && self::agentWindow() && $this->connections?->current()?->environment === Environment::Prod) {
+				throw new McpError(Strings::t('mcp.agent_prod_needs_user'));
+			}
 		} catch (McpError $e) {
-			return (string) json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => [
-				'content' => [['type' => 'text', 'text' => $e->getMessage()]],
-				'isError' => true,
-			]]);
+			return self::toolError($id, $e->getMessage());
 		}
 		return $this->server->dispatch($input);
+	}
+
+	/** A tool result the agent reads out, rather than a JSON-RPC error a client drops. */
+	private static function toolError(mixed $id, string $text): string {
+		return (string) json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => [
+			'content' => [['type' => 'text', 'text' => $text]],
+			'isError' => true,
+		]]);
 	}
 
 	/** Where a tool call that named another connection or database has to run, and the message
@@ -268,6 +321,9 @@ class Endpoint {
 		}
 		$here = $this->connections?->current()?->key() ?? '';
 		$key = is_string($args['connection'] ?? null) && $args['connection'] !== '' ? $args['connection'] : $here;
+		if ($key === '') {
+			return null; // the start screen, and no connection named: answer() lists the ones to name
+		}
 		$database = is_string($args['database'] ?? null) && $args['database'] !== '' ? $args['database'] : ($key === $here ? \Adminer\DB : '');
 		if ($key === $here && $database === \Adminer\DB) {
 			return null;
@@ -300,6 +356,9 @@ class Endpoint {
 	* @throws McpError
 	*/
 	private function forward(string $url, string $body, string $key): string {
+		// A connected request has released the session already; the start screen has not, and the
+		// request below would wait on its lock until the timeout.
+		session_write_close();
 		$context = stream_context_create(['http' => [
 			'method' => 'POST',
 			'header' => ['Content-Type: application/json', 'Cookie: ' . $this->cookie()],

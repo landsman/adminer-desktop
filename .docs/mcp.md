@@ -34,6 +34,12 @@ message, so it keeps working across restarts without touching the config again.
 - **Remove** on the same tab prints the command to unregister it.
 - Use it when the app moves or is uninstalled: a stale registration only shows as a server that will not connect.
 
+- **Open the app when an agent asks** (macOS, off by default) lets a call open the closed app in the background.
+  - Only connections with a saved password are reachable, and each call has to name one.
+  - With it on, the start screen stays reachable too: leaving a connection no longer cuts the agent off. Sign out, or turn AI access off, for that.
+  - Until you bring the window forward it is read-only, whatever the writes switch says, and refuses a connection marked Prod.
+  - Quitting an app an agent opened stops the next launch until you open the app yourself.
+
 - Windows: the gate runs and is tested on a runner, but not yet with a real window and client; the app itself is not usable yet, see [install.md](install.md).
 
 For other MCP clients, the command is the same; only the way you register it differs — most want
@@ -131,13 +137,19 @@ checked, and on MySQL 8 a privilege held only through a granted role is not seen
 | --- | --- |
 | *"not running, or database access for agents is switched off"* | the app is closed, or the AI access tab is not switched on |
 | *"stopped answering — the window was probably closed"* | it was running when you registered; it is not now |
+| *"It can open itself for an agent, but that is switched off"* | the app is closed and *Open the app when an agent asks* is off |
+| *"could not open itself for this call"* | the bridge tried to open the app and macOS refused; open it yourself |
+| *"is opening, or has no saved login"* | the bridge opened the app and it had no session within 30 s |
+| *"The user closed Adminer Desktop after it opened for an agent"* | you quit an app the agent opened; open it yourself to allow launches again |
+| *"is on no connection, so name one"* | the window is on the start screen; the answer lists what to name |
+| *"connections marked Prod are out of reach"* | an app the agent opened, not used yet |
 | *"not connected to a database"* / *"session has expired"* | the app is open but logged out — log in again |
 
 ## Seeing what the agent did
 
 - Every message the agent sends is logged by the bridge it spawned, one JSON object per line, in `mcp-YYYY-MM-DD.log`. **Open Logs** opens the folder.
 - Each line has the time, the `status`, `duration_ms`, the method and tool, the connection and database the call ran on, the error text when there was one, and the whole request.
-- `status` is `ok`, `error` (the tool answered with an error), `refused` (a write undone because writes are off or the connection is Prod, or a login that reaches too far), `timeout`, `window closed`, `not running`, `session expired` or `cancelled`. The last five never reached the app.
+- `status` is `ok`, `error` (the tool answered with an error), `refused` (a write undone because writes are off or the connection is Prod, or a login that reaches too far), `timeout`, `window closed`, `not running`, `launching`, `session expired` or `cancelled`. The last six never reached the app.
 - `bridge-exit` is the process the agent started stopping, and why: *the client closed stdin* or *the client sent …* is the agent letting go.
 - Lines from before this format are tab-separated: time, method, tool, what was asked.
 

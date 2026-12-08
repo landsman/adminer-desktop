@@ -45,6 +45,9 @@ func installScrollerStyle(w webview.WebView) {}
 // Closing the window returns from the run loop off macOS, so the defers already clean up.
 func onTerminate(cleanup func()) {}
 
+// The bridge opens the app on macOS only (launcher/mcpbridge), so there is no agent window to hand over.
+func onActivate(touched func()) {}
+
 // The window manager places the window; -dev leaves it to it.
 func moveToBuiltinScreen(window unsafe.Pointer) bool { return false }
 

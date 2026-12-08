@@ -101,6 +101,8 @@ return [
 	'mcp.readonly_note' => 'Vrácení transakce vrátí změny dat. Některé databáze potvrdí změnu struktury okamžitě, takže u nich ji vrátit nelze. Chcete-li zápis zcela znemožnit místo vracení, přihlaste se jako uživatel s právem jen ke čtení.',
 	'mcp.whole_enable' => 'Vždy vracet dlouhé hodnoty celé',
 	'mcp.whole_note' => 'Hodnoty delší než 2000 znaků se jinak zkracují, aby jeden velký sloupec nezaplnil kontext agenta. Agent si i tak může o celé hodnoty říct u jednotlivého dotazu.',
+	'mcp.launch_enable' => 'Otevřít aplikaci, když se agent ptá a ona je zavřená',
+	'mcp.launch_note' => 'Volání agenta otevře aplikaci na pozadí, přihlášenou ke spojením s uloženým heslem. Dokud okno nepoužijete, je jen pro čtení a nedostane se ke spojení označenému Prod. Když ho zavřete, sama se znovu neotevře, dokud ji neotevřete vy.',
 	'mcp.used_moments' => 'Poslední dotaz: před chvílí.',
 	'mcp.used_minutes' => 'Poslední dotaz: během poslední hodiny.',
 	'mcp.used_hours' => 'Poslední dotaz: dnes.',
@@ -143,6 +145,12 @@ return [
 	// člověk prostřednictvím agenta, proto se to překládá; názvy nástrojů a jejich popisy
 	// nikoli — viz Desktop\I18n\Strings.
 	'mcp.agent_not_running' => 'Adminer Desktop neběží, nebo je v jeho nastavení vypnutý přístup agentů k databázi. Otevřete aplikaci, přihlaste se a zapněte jej v Nastavení > Přístup AI, pak se zeptejte znovu — další volání projde bez nového připojení.',
+	'mcp.agent_launch_off' => 'Adminer Desktop je zavřený. Umí se pro agenta otevřít sám, ale to je vypnuté: požádejte uživatele, ať aplikaci otevře, nebo ať zapne „Otevřít aplikaci, když se agent ptá“ v Nastavení > Přístup AI. K databázi se nepřipojujte jinou cestou.',
+	'mcp.agent_user_closed' => 'Uživatel Adminer Desktop zavřel poté, co se otevřel pro agenta, takže se sám znovu neotevře. Požádejte uživatele, ať ho otevře; k databázi se nepřipojujte jinou cestou.',
+	'mcp.agent_launch_failed' => 'Adminer Desktop je zavřený a pro toto volání se nepodařilo ho otevřít. Požádejte uživatele, ať aplikaci otevře; k databázi se nepřipojujte jinou cestou.',
+	'mcp.agent_still_opening' => 'Adminer Desktop se otevírá, nebo nemá uložené přihlášení, kterým by se přihlásil. Zeptejte se znovu za chvíli; když se to opakuje, požádejte uživatele, ať aplikaci otevře a přihlásí se.',
+	'mcp.agent_pick_connection' => 'Adminer Desktop není na žádném spojení, uveďte proto jedno jako connection. Přihlášená',
+	'mcp.agent_prod_needs_user' => 'Adminer Desktop byl otevřen pro agenta a okno zatím nikdo nepoužil, proto jsou spojení označená Prod mimo dosah. Požádejte uživatele, ať okno přenese do popředí, a zeptejte se znovu.',
 	'mcp.agent_window_closed' => 'Adminer Desktop přestal odpovídat — okno bylo pravděpodobně zavřeno. Otevřete jej znovu a zeptejte se znovu; není třeba nic znovu připojovat.',
 	'mcp.agent_timed_out' => 'Adminer Desktop neodpověděl do minuty, a tak bylo volání vzdáno. Pokud šlo o zápis, mohl se přesto provést — před dalším spuštěním to ověřte.',
 	'mcp.agent_statement_too_long' => 'Příkaz běžel déle než {n} sekund, a tak ho databáze zastavila; u transakční tabulky z jeho změn nic nezůstalo. Zužte ho (WHERE, LIMIT, index), nebo požádejte uživatele, ať ho spustí v okně Adminer Desktop, kde žádný limit není.',

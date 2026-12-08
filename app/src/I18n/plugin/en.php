@@ -115,6 +115,8 @@ return [
 	'mcp.readonly_note' => 'Rollback undoes data changes. Some databases commit a schema change immediately, so on those it cannot be undone. To make writes impossible rather than undone, log in as a read-only database user.',
 	'mcp.whole_enable' => 'Always return long values whole',
 	'mcp.whole_note' => 'Values longer than 2000 characters are otherwise cut, so one large column does not fill the agent\'s context. The agent can still ask for whole values per query.',
+	'mcp.launch_enable' => 'Open the app when an agent asks and it is closed',
+	'mcp.launch_note' => 'An agent\'s call opens the app in the background, signed in to the connections with a saved password. Until you use that window it is read-only and cannot reach a connection marked Prod. Quitting it stops the next launch until you open the app yourself.',
 	'mcp.used_moments' => 'Last query: moments ago.',
 	'mcp.used_minutes' => 'Last query: within the hour.',
 	'mcp.used_hours' => 'Last query: today.',
@@ -158,6 +160,12 @@ return [
 	// Endpoint). Read by a person through the agent, so translated; the tool names and their
 	// descriptions are not — see Desktop\I18n\Strings.
 	'mcp.agent_not_running' => 'Adminer Desktop is not running, or database access for agents is switched off in its settings. Open the app, log in, and switch it on under Settings > AI access, then ask again — the next call goes through without reconnecting.',
+	'mcp.agent_launch_off' => 'Adminer Desktop is closed. It can open itself for an agent, but that is switched off: ask the user to open the app, or to turn on "Open the app when an agent asks" under Settings > AI access. Do not reach the database another way.',
+	'mcp.agent_user_closed' => 'The user closed Adminer Desktop after it opened for an agent, so it will not open again by itself. Ask the user to open it; do not reach the database another way.',
+	'mcp.agent_launch_failed' => 'Adminer Desktop is closed and could not open itself for this call. Ask the user to open the app; do not reach the database another way.',
+	'mcp.agent_still_opening' => 'Adminer Desktop is opening, or has no saved login to sign in with. Ask again in a moment; if this repeats, ask the user to open the app and sign in.',
+	'mcp.agent_pick_connection' => 'Adminer Desktop is on no connection, so name one as connection. Signed in',
+	'mcp.agent_prod_needs_user' => 'Adminer Desktop was opened for an agent and nobody has used the window yet, so connections marked Prod are out of reach. Ask the user to bring the window to the front, then ask again.',
 	'mcp.agent_window_closed' => 'Adminer Desktop stopped answering — the window was probably closed. Open it again and ask again; nothing needs reconnecting.',
 	'mcp.agent_timed_out' => 'Adminer Desktop took longer than a minute to answer, and the call was given up. If it was a write, it may still have been applied — check before running it again.',
 	'mcp.agent_statement_too_long' => 'The statement ran longer than {n} seconds, so the database stopped it; on a transactional table nothing it changed was kept. Narrow it (a WHERE, a LIMIT, an index), or ask the user to run it in the Adminer Desktop window, which has no limit.',

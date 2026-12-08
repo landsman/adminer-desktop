@@ -258,6 +258,7 @@ func main() {
 	headless := flag.Bool("headless", false, "start the server, verify it serves, exit (used by `make check-app`)")
 	dev := flag.Bool("dev", false, "reload the window whenever a file under app/ changes")
 	mcp := flag.Bool("mcp", false, "serve MCP over stdio for an agent, and exit (no window)")
+	agent := flag.Bool("agent", false, "opened by the MCP bridge for an agent: read-only until the window is used")
 	flag.Parse()
 
 	// Before the banner below, and before any window: this mode owns stdout, and a stray line on
@@ -298,6 +299,11 @@ func main() {
 	if dirErr != nil {
 		confDir = os.TempDir()
 	}
+	agentTouched, agentQuit := func() {}, func() {}
+	if dirErr == nil {
+		agentTouched, agentQuit = markAgentWindow(dir, *agent)
+	}
+	onActivate(agentTouched)
 	conf := filepath.Join(confDir, "Caddyfile")
 	if err := os.WriteFile(conf, []byte(caddyfile), 0o600); err != nil {
 		log.Fatal(err)
@@ -358,7 +364,11 @@ func main() {
 	}
 	stop := func() { stopProcessGroup(srv.Process); closeGate() }
 	defer stop()
-	onTerminate(stop)
+	// Twice, because a quit has two ways out: Cmd+Q ends inside AppKit (onTerminate), and closing
+	// the last window stops the run loop and returns from w.Run() with no WillTerminate. Both
+	// leave launch-stopped behind; doing it twice writes the same empty file.
+	defer agentQuit()
+	onTerminate(func() { agentQuit(); stop() })
 
 	// A kill(2) from the OS must not leak the server either.
 	sigs := make(chan os.Signal, 1)

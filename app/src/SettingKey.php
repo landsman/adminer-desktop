@@ -39,6 +39,10 @@ enum SettingKey: string {
 	// Whether long text values reach the agent whole instead of cut at Tools::MAX_CELL. For a
 	// user whose agent has the context to spare and keeps asking with whole_values anyway.
 	case McpWholeValues = 'mcp_whole_values';
+	// Whether the bridge may open the app when an agent calls and it is closed (launcher/mcpbridge,
+	// launch.go). Off by default: the app then opens with nobody at the machine. Read strictly as
+	// true there, so a hand-edited "false" stays off.
+	case McpLaunch = 'mcp_launch';
 	// The user's labels for adminer's saved logins — name, colour, environment — keyed by
 	// driver|server|username. Adminer keeps the logins and their passwords; see Desktop\Connections.
 	case Connections = 'connections';

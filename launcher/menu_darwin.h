@@ -4,6 +4,8 @@
 void installMenu(const char *version, const char *adminerVersion, const char *frankenphpVersion);
 // Calls goAppWillTerminate when the app quits through terminate:, which never returns to Go.
 void watchTermination(void);
+// Calls goAppDidBecomeActive each time the app becomes the active one.
+void watchActivation(void);
 
 
 // JavaScript alert/confirm/prompt, which webview's own delegate leaves unimplemented.

@@ -101,6 +101,8 @@ return [
 	'mcp.readonly_note' => 'Wycofanie transakcji cofa zmiany danych. Niektóre bazy zatwierdzają zmianę struktury natychmiast, więc tam nie da się jej cofnąć. Aby zapis był niemożliwy, a nie tylko cofany, zaloguj się jako użytkownik bazy tylko do odczytu.',
 	'mcp.whole_enable' => 'Zawsze zwracaj długie wartości w całości',
 	'mcp.whole_note' => 'Wartości dłuższe niż 2000 znaków są w przeciwnym razie obcinane, aby jedna duża kolumna nie zapełniła kontekstu agenta. Agent nadal może poprosić o pełne wartości dla pojedynczego zapytania.',
+	'mcp.launch_enable' => 'Otwieraj aplikację, gdy agent pyta, a ona jest zamknięta',
+	'mcp.launch_note' => 'Wywołanie agenta otwiera aplikację w tle, zalogowaną do połączeń z zapisanym hasłem. Dopóki nie użyjesz tego okna, działa tylko do odczytu i nie sięga do połączenia oznaczonego Prod. Po jej zamknięciu nie otworzy się sama, dopóki nie otworzysz jej ty.',
 	'mcp.used_moments' => 'Ostatnie zapytanie: przed chwilą.',
 	'mcp.used_minutes' => 'Ostatnie zapytanie: w ciągu ostatniej godziny.',
 	'mcp.used_hours' => 'Ostatnie zapytanie: dzisiaj.',
@@ -143,6 +145,12 @@ return [
 	// człowiek za pośrednictwem agenta, dlatego jest tłumaczone; nazwy narzędzi i ich opisy
 	// nie — zob. Desktop\I18n\Strings.
 	'mcp.agent_not_running' => 'Adminer Desktop nie działa albo dostęp agentów do bazy jest wyłączony w jego ustawieniach. Otwórz aplikację, zaloguj się i włącz go w Ustawienia > Dostęp AI, a potem zapytaj ponownie — następne wywołanie przejdzie bez ponownego łączenia.',
+	'mcp.agent_launch_off' => 'Adminer Desktop jest zamknięty. Może się otworzyć sam dla agenta, ale jest to wyłączone: poproś użytkownika, aby otworzył aplikację albo włączył „Otwieraj aplikację, gdy agent pyta” w Ustawienia > Dostęp AI. Nie łącz się z bazą inną drogą.',
+	'mcp.agent_user_closed' => 'Użytkownik zamknął Adminer Desktop po tym, jak otworzył się dla agenta, więc sam się już nie otworzy. Poproś użytkownika, aby go otworzył; nie łącz się z bazą inną drogą.',
+	'mcp.agent_launch_failed' => 'Adminer Desktop jest zamknięty i nie udało się go otworzyć dla tego wywołania. Poproś użytkownika, aby otworzył aplikację; nie łącz się z bazą inną drogą.',
+	'mcp.agent_still_opening' => 'Adminer Desktop się otwiera albo nie ma zapisanego logowania. Zapytaj ponownie za chwilę; jeśli to się powtarza, poproś użytkownika, aby otworzył aplikację i się zalogował.',
+	'mcp.agent_pick_connection' => 'Adminer Desktop nie jest na żadnym połączeniu, więc podaj jedno jako connection. Zalogowane',
+	'mcp.agent_prod_needs_user' => 'Adminer Desktop został otwarty dla agenta i nikt jeszcze nie użył okna, więc połączenia oznaczone Prod są poza zasięgiem. Poproś użytkownika, aby przeniósł okno na wierzch, i zapytaj ponownie.',
 	'mcp.agent_window_closed' => 'Adminer Desktop przestał odpowiadać — okno zostało prawdopodobnie zamknięte. Otwórz je ponownie i zapytaj jeszcze raz; nie trzeba niczego łączyć ponownie.',
 	'mcp.agent_timed_out' => 'Adminer Desktop nie odpowiedział w ciągu minuty, więc wywołanie zostało przerwane. Jeśli był to zapis, mógł mimo to zostać wykonany — sprawdź to, zanim uruchomisz go ponownie.',
 	'mcp.agent_statement_too_long' => 'Polecenie działało dłużej niż {n} sekund, więc baza danych je przerwała; w tabeli transakcyjnej żadna z jego zmian nie została zachowana. Zawęź je (WHERE, LIMIT, indeks) albo poproś użytkownika, by uruchomił je w oknie Adminer Desktop, gdzie nie ma limitu.',

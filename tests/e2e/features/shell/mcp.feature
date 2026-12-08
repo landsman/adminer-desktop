@@ -151,6 +151,43 @@ Feature: An agent reaching the databases this window is signed in to
     Then the answer is an error mentioning "read-only transaction"
     And no row named "mcp-prod-probe" survived
 
+  Scenario: The start screen writes no handshake unless the app may open for an agent
+    Given AI access is on
+    When the window goes back to the start screen
+    Then the handshake is retracted
+
+  Scenario: On the start screen, as a launched app opens, a call names its connection
+    Given AI access is on and may open the app
+    When the window goes back to the start screen
+    Then a handshake is written that names no connection
+    When an agent calls "list_tables"
+    Then the answer is an error mentioning "name one as connection"
+    And the answer mentions "pgsql|"
+    When an agent calls "list_tables" on database "demo"
+    Then the answer is an error mentioning "name one as connection"
+    When an agent calls "list_databases" on the window's connection
+    Then the answer mentions "demo"
+
+  Scenario: An app started afresh lends the session its saved logins were restored into
+    Given AI access is on and may open the app
+    When the app starts again with the password saved, and shows the start screen
+    Then a handshake is written that names no connection
+    When an agent calls "list_databases" on the window's connection
+    Then the answer mentions "demo"
+
+  Scenario: A window an agent opened stays read-only with writes allowed, until it is used
+    Given AI access is on and allowed to write
+    And the window was opened by an agent, and nobody has used it yet
+    When an agent runs the query "INSERT INTO users (name) VALUES ('mcp-agent-window') RETURNING id"
+    Then the answer is an error mentioning "read-only transaction"
+    And no row named "mcp-agent-window" survived
+
+  Scenario: A window an agent opened does not reach a connection marked prod, until it is used
+    Given AI access is on and allowed to write, but the connection is marked prod
+    And the window was opened by an agent, and nobody has used it yet
+    When an agent calls "list_tables"
+    Then the answer is an error mentioning "marked Prod are out of reach"
+
   Scenario: The bridge carries the same call over stdin and stdout
     When an agent runs "SELECT count(*) AS n FROM users" through the stdio bridge
     Then the bridge answered the handshake
