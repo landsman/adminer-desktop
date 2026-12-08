@@ -37,7 +37,8 @@ class Server {
 	*/
 	public const string INSTRUCTIONS = 'The databases of the connections saved in Adminer Desktop: the one its window is on, or any other signed-in one you name (list_connections). These tools are the only'
 		. ' sanctioned way to reach them. When a tool answers that the app is unavailable, tell the user what it said and wait:'
-		. ' do not connect to the database another way, read its credentials, or write a bridge of your own.';
+		. ' do not connect to the database another way, read its credentials, or write a bridge of your own.'
+		. ' That includes opening a tunnel or forwarding a port to it, and setting one up for later: there is no later, only the user opening the app.';
 
 	private Tools $tools;
 

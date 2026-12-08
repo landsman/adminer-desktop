@@ -941,7 +941,7 @@ class McpContext implements Context
 	public function toldNotToWorkAround(): void
 	{
 		$instructions = (string) ($this->answer['result']['instructions'] ?? '');
-		if (!str_contains($instructions, 'write a bridge of your own')) {
+		if (!str_contains($instructions, 'write a bridge of your own') || !str_contains($instructions, 'opening a tunnel')) {
 			throw new RuntimeException("initialize does not say to stay on these tools: $instructions");
 		}
 	}
