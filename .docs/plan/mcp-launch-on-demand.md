@@ -1,6 +1,13 @@
 # Plan: the bridge opens the app when an agent needs it
 
-Status: draft, not implemented. Revised after a security and a UX review.
+Status: implemented for macOS. Revised after a security and a UX review.
+
+What the code does differently from the plan below:
+
+- **Quitting blocks only an app the agent opened.** Blocking after every quit would leave the feature working only after a crash: every normal quit would turn it off until the next hand-opened start.
+- **No native notification yet.** It needs `UNUserNotificationCenter`, a permission prompt and a signed bundle. The window is not focused, and the bridge's log records the launch.
+- **No banner in the window.** The page cannot localise a CSS banner, and the window is the visible sign. Worth adding with the notification.
+- **"Used" means brought to the front** (`NSApplicationDidBecomeActiveNotification`), which an app opened with `open -g` never does on its own.
 
 ## Problem
 

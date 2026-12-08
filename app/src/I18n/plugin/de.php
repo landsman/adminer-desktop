@@ -101,6 +101,8 @@ return [
 	'mcp.readonly_note' => 'Ein Rollback macht Datenänderungen rückgängig. Manche Datenbanken bestätigen eine Strukturänderung sofort, dort lässt sie sich nicht zurücknehmen. Damit Schreibzugriffe unmöglich statt rückgängig gemacht werden, melden Sie sich als schreibgeschützter Datenbankbenutzer an.',
 	'mcp.whole_enable' => 'Lange Werte immer vollständig zurückgeben',
 	'mcp.whole_note' => 'Werte über 2000 Zeichen werden sonst gekürzt, damit eine große Spalte nicht den Kontext des Agenten füllt. Der Agent kann vollständige Werte trotzdem pro Abfrage anfordern.',
+	'mcp.launch_enable' => 'Die App öffnen, wenn ein Agent fragt und sie geschlossen ist',
+	'mcp.launch_note' => 'Der Aufruf eines Agenten öffnet die App im Hintergrund, angemeldet bei den Verbindungen mit gespeichertem Passwort. Bis Sie dieses Fenster benutzen, ist es schreibgeschützt und erreicht keine als Prod markierte Verbindung. Beenden Sie es, öffnet sich die App nicht wieder von selbst, bis Sie sie selbst öffnen.',
 	'mcp.used_moments' => 'Letzte Abfrage: gerade eben.',
 	'mcp.used_minutes' => 'Letzte Abfrage: innerhalb der letzten Stunde.',
 	'mcp.used_hours' => 'Letzte Abfrage: heute.',
@@ -143,6 +145,11 @@ return [
 	// Ein Mensch liest es über den Agenten, deshalb übersetzt; die Namen der Werkzeuge und
 	// ihre Beschreibungen nicht — siehe Desktop\I18n\Strings.
 	'mcp.agent_not_running' => 'Adminer Desktop läuft nicht, oder der Datenbankzugriff für Agenten ist in den Einstellungen abgeschaltet. Öffnen Sie die App, melden Sie sich an und schalten Sie ihn unter Einstellungen > KI-Zugriff ein, dann fragen Sie erneut — der nächste Aufruf geht ohne neues Verbinden durch.',
+	'mcp.agent_launch_off' => 'Adminer Desktop ist geschlossen. Es kann sich für einen Agenten selbst öffnen, das ist aber abgeschaltet: Bitten Sie den Benutzer, die App zu öffnen oder „Die App öffnen, wenn ein Agent fragt“ unter Einstellungen > KI-Zugriff einzuschalten. Greifen Sie nicht auf anderem Weg auf die Datenbank zu.',
+	'mcp.agent_user_closed' => 'Der Benutzer hat Adminer Desktop beendet, nachdem es sich für einen Agenten geöffnet hatte, daher öffnet es sich nicht wieder von selbst. Bitten Sie den Benutzer, es zu öffnen; greifen Sie nicht auf anderem Weg auf die Datenbank zu.',
+	'mcp.agent_still_opening' => 'Adminer Desktop wird gerade geöffnet oder hat keine gespeicherte Anmeldung. Fragen Sie gleich noch einmal; wiederholt sich das, bitten Sie den Benutzer, die App zu öffnen und sich anzumelden.',
+	'mcp.agent_pick_connection' => 'Adminer Desktop ist auf keiner Verbindung, nennen Sie daher eine als connection. Angemeldet',
+	'mcp.agent_prod_needs_user' => 'Adminer Desktop wurde für einen Agenten geöffnet und das Fenster noch nicht benutzt, daher sind als Prod markierte Verbindungen nicht erreichbar. Bitten Sie den Benutzer, das Fenster in den Vordergrund zu holen, und fragen Sie erneut.',
 	'mcp.agent_window_closed' => 'Adminer Desktop antwortet nicht mehr — das Fenster wurde vermutlich geschlossen. Öffnen Sie es erneut und fragen Sie noch einmal; nichts muss neu verbunden werden.',
 	'mcp.agent_timed_out' => 'Adminer Desktop hat länger als eine Minute nicht geantwortet, daher wurde der Aufruf abgebrochen. War es ein Schreibvorgang, wurde er womöglich trotzdem ausgeführt — prüfen Sie das, bevor Sie ihn erneut ausführen.',
 	'mcp.agent_statement_too_long' => 'Die Anweisung lief länger als {n} Sekunden, daher hat die Datenbank sie abgebrochen; bei einer transaktionalen Tabelle wurde keine ihrer Änderungen übernommen. Schränken Sie sie ein (ein WHERE, ein LIMIT, ein Index) oder bitten Sie den Benutzer, sie im Fenster von Adminer Desktop auszuführen, wo es kein Limit gibt.',

@@ -19,6 +19,7 @@ const (
 	statusTimeout        = "timeout"         // the window went quiet for callTimeout
 	statusWindowClosed   = "window closed"   // the app was there and is not, or answered nothing
 	statusNotRunning     = "not running"     // no handshake: the app is closed or the feature off
+	statusLaunching      = "launching"       // the bridge opened the app, and it had no session within launchWait
 	statusSessionExpired = "session expired" // the login page instead of an answer
 	statusCancelled      = "cancelled"       // the client took the request back
 )

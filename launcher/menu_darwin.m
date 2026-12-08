@@ -11,6 +11,7 @@ void goMenuAdminerSite(void);
 void goMenuRepo(void);
 void goMenuIssues(void);
 void goAppWillTerminate(void);
+void goAppDidBecomeActive(void);
 
 static NSString *aboutVersion = nil;
 static NSString *aboutCredits = nil;
@@ -68,6 +69,11 @@ static void addItem(NSMenu *menu, NSString *title, SEL action, NSString *key, id
 void watchTermination(void) {
 	[[NSNotificationCenter defaultCenter] addObserverForName:NSApplicationWillTerminateNotification
 		object:nil queue:nil usingBlock:^(NSNotification *n) { goAppWillTerminate(); }];
+}
+
+void watchActivation(void) {
+	[[NSNotificationCenter defaultCenter] addObserverForName:NSApplicationDidBecomeActiveNotification
+		object:nil queue:nil usingBlock:^(NSNotification *n) { goAppDidBecomeActive(); }];
 }
 
 void installMenu(const char *version, const char *adminerVersion, const char *frankenphpVersion) {

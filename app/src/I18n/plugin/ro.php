@@ -101,6 +101,8 @@ return [
 	'mcp.readonly_note' => 'Anularea tranzacției revine asupra modificărilor de date. Unele baze de date confirmă imediat o modificare de structură, așa că acolo nu poate fi anulată. Pentru ca scrierile să fie imposibile, nu doar anulate, autentifică-te ca utilizator de bază de date doar cu drept de citire.',
 	'mcp.whole_enable' => 'Returnează întotdeauna valorile lungi întregi',
 	'mcp.whole_note' => 'Altfel, valorile mai lungi de 2000 de caractere sunt trunchiate, ca o singură coloană mare să nu umple contextul agentului. Agentul poate cere în continuare valori întregi pentru fiecare interogare.',
+	'mcp.launch_enable' => 'Deschide aplicația când un agent întreabă și ea este închisă',
+	'mcp.launch_note' => 'Apelul unui agent deschide aplicația în fundal, autentificată la conexiunile cu parolă salvată. Până când folosiți fereastra, este doar în citire și nu ajunge la o conexiune marcată Prod. Dacă o închideți, nu se mai deschide singură până nu o deschideți dumneavoastră.',
 	'mcp.used_moments' => 'Ultima interogare: chiar acum.',
 	'mcp.used_minutes' => 'Ultima interogare: în ultima oră.',
 	'mcp.used_hours' => 'Ultima interogare: astăzi.',
@@ -143,6 +145,11 @@ return [
 	// un om prin intermediul agentului, deci se traduce; numele uneltelor și descrierile lor
 	// nu — vezi Desktop\I18n\Strings.
 	'mcp.agent_not_running' => 'Adminer Desktop nu rulează sau accesul agenților la bază este dezactivat în setările sale. Deschideți aplicația, autentificați-vă și activați-l din Setări > Acces AI, apoi întrebați din nou — următorul apel trece fără reconectare.',
+	'mcp.agent_launch_off' => 'Adminer Desktop este închis. Se poate deschide singur pentru un agent, dar acest lucru este dezactivat: cereți utilizatorului să deschidă aplicația sau să activeze „Deschide aplicația când un agent întreabă” din Setări > Acces AI. Nu vă conectați la bază pe altă cale.',
+	'mcp.agent_user_closed' => 'Utilizatorul a închis Adminer Desktop după ce s-a deschis pentru un agent, deci nu se mai deschide singur. Cereți utilizatorului să îl deschidă; nu vă conectați la bază pe altă cale.',
+	'mcp.agent_still_opening' => 'Adminer Desktop se deschide sau nu are o autentificare salvată. Întrebați din nou peste puțin timp; dacă se repetă, cereți utilizatorului să deschidă aplicația și să se autentifice.',
+	'mcp.agent_pick_connection' => 'Adminer Desktop nu este pe nicio conexiune, deci numiți una ca connection. Autentificate',
+	'mcp.agent_prod_needs_user' => 'Adminer Desktop a fost deschis pentru un agent și nimeni nu a folosit încă fereastra, deci conexiunile marcate Prod nu sunt accesibile. Cereți utilizatorului să aducă fereastra în față, apoi întrebați din nou.',
 	'mcp.agent_window_closed' => 'Adminer Desktop a încetat să răspundă — fereastra a fost probabil închisă. Deschideți-o din nou și întrebați din nou; nu trebuie reconectat nimic.',
 	'mcp.agent_timed_out' => 'Adminer Desktop nu a răspuns timp de un minut, așa că apelul a fost abandonat. Dacă a fost o scriere, este posibil să fi fost aplicată totuși — verificați înainte de a o rula din nou.',
 	'mcp.agent_statement_too_long' => 'Instrucțiunea a rulat mai mult de {n} secunde, așa că baza de date a oprit-o; într-un tabel tranzacțional nu s-a păstrat nicio modificare a ei. Restrângeți-o (un WHERE, un LIMIT, un index) sau cereți utilizatorului să o ruleze în fereastra Adminer Desktop, unde nu există limită.',

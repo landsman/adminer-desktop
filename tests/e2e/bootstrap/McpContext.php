@@ -196,6 +196,7 @@ class McpContext implements Context
 	#[AfterScenario]
 	public function restoreReader(): void
 	{
+		@unlink($this->fix['data'] . '/agent-window');
 		$this->bridge?->close();
 		$this->bridge = null;
 		$this->app?->stop();
@@ -433,6 +434,37 @@ class McpContext implements Context
 	public function agentCallsToolOnConnection(string $tool, string $connection): void
 	{
 		$this->callWith($tool, ['connection' => $connection]);
+	}
+
+	#[When('an agent calls :tool on the window\'s connection')]
+	public function agentCallsToolOnWindow(string $tool): void
+	{
+		$this->callWith($tool, ['connection' => implode('|', ['pgsql', (string) $this->fix['database'], E2E_AGENT])]);
+	}
+
+	/** What an app the bridge opened shows: no connection picked, the saved logins in the session. */
+	#[When('the window goes back to the start screen')]
+	public function windowOnStartScreen(): void
+	{
+		$this->get((string) $this->fix['base']);
+	}
+
+	/** The launcher writes it on -agent and removes it once the user brings the app forward
+	 * (launcher/agent.go). */
+	#[Given('the window was opened by an agent, and nobody has used it yet')]
+	public function windowOpenedByAgent(): void
+	{
+		touch($this->fix['data'] . '/agent-window');
+	}
+
+	#[Then('a handshake is written that names no connection')]
+	public function handshakeNamesNoConnection(): void
+	{
+		$handshake = $this->readHandshake();
+		$url = (string) ($handshake['url'] ?? '');
+		if ($url === '' || str_contains($url, 'username=') || ($handshake['target'] ?? null) !== '') {
+			throw new RuntimeException('the start screen wrote no handshake, or one with a connection: ' . json_encode($handshake));
+		}
 	}
 
 	#[When('an agent calls :tool on the reader\'s connection')]

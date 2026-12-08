@@ -40,6 +40,8 @@ class Panel {
 			"enabled" => $enabled,
 			"write" => (bool) $this->settings->get(SettingKey::McpWrite, false),
 			"whole" => (bool) $this->settings->get(SettingKey::McpWholeValues, false),
+			// macOS only for now: elsewhere the bridge cannot open the app (launch_other.go).
+			"launch" => Os::current() === Os::Mac ? $this->settings->get(SettingKey::McpLaunch, false) === true : null,
 			"os" => Os::current()->label(),
 			"commands" => $this->commands(),
 			"status" => $this->status($enabled),
@@ -56,6 +58,7 @@ class Panel {
 		$this->settings->set(SettingKey::Mcp, isset($_POST["mcp"]));
 		$this->settings->set(SettingKey::McpWrite, isset($_POST["mcp_write"]));
 		$this->settings->set(SettingKey::McpWholeValues, isset($_POST["mcp_whole_values"]));
+		$this->settings->set(SettingKey::McpLaunch, isset($_POST["mcp_launch"]));
 	}
 
 	/** The registration commands per agent, ready to paste: one to add the server, one to remove it.

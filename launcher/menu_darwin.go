@@ -72,6 +72,24 @@ func onTerminate(cleanup func()) {
 	C.watchTermination()
 }
 
+// Set by onActivate: the user brought the app to the front, which an app opened with open -g
+// never does by itself.
+var onActive func()
+
+//export goAppDidBecomeActive
+func goAppDidBecomeActive() {
+	if onActive != nil {
+		onActive()
+	}
+}
+
+// onActivate runs touched whenever the app becomes the active one: a click on its window or its
+// Dock icon, Cmd+Tab. That is the user taking over a window an agent opened.
+func onActivate(touched func()) {
+	onActive = touched
+	C.watchActivation()
+}
+
 // moveToBuiltinScreen puts the window on the laptop's own display, for -dev.
 func moveToBuiltinScreen(window unsafe.Pointer) bool {
 	return C.moveToBuiltinScreen(window) == 1
