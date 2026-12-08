@@ -358,6 +358,14 @@ class AdminerDesktop extends Adminer\Plugin {
 		return substr((string) preg_replace('~\b(username|db|ns)=[^&]*&~', '', Adminer\ME), 0, -1) ?: ".";
 	}
 
+	/** No donation link for now. Adminer puts it beside Logout, in a footer our theme does not show,
+	* so it was in the markup and nowhere on screen.
+	* ponytail: off until it has a place of its own, most likely the start screen and Settings.
+	*/
+	function donation(): string {
+		return "";
+	}
+
 	/** Adminer's sidebar, with ours ahead of it: the activity indicator (busy.js moves it out), the
 	* settings dialog, the search box once logged in (and the editor of a connection just added)
 	* and, on the login page, the versions beside its gear and the dialogs that edit the saved

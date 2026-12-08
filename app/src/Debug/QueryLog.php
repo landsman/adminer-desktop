@@ -12,8 +12,8 @@ use Tracy\IBarPanel;
 /** Shows every query adminer sends in the Tracy bar, through dibi's own SQL panel.
 *
 * Adminer talks to mysqli, pgsql and PDO directly, so no ready-made panel sees its queries.
-* The afterQuery hook (patches/adminer-after-query.patch) hands each one over, and it is
-* replayed into dibi's panel as an Event.
+* Adminer sends every request through the executeQuery() hook, so this runs it, times it, and
+* replays it into dibi's panel as an Event.
 *
 * Each query is marked "user" — what the user asked for: a SQL command, a select with its
 * filters, an edit — or "app", what adminer ran around it. dibi has no column for that, but it
@@ -38,10 +38,16 @@ class QueryLog extends \Adminer\Plugin implements IBarPanel {
 		Debugger::getBar()->addPanel($this);
 	}
 
-	/** @param mixed $result adminer's Result, or a bool */
-	function afterQuery(string $query, float $time, $result): void {
+	/** Runs the request itself: the first plugin to answer is the last one asked.
+	* @param callable(): mixed $callback
+	* @return mixed adminer's Result, or a bool
+	*/
+	function executeQuery(string $query, callable $callback) { // dresscode:ignore - adminer's untyped return
+		$start = microtime(true);
+		$result = $callback();
 		$rows = is_object($result) && isset($result->num_rows) ? (int) $result->num_rows : null;
-		$this->queries[] = [trim($query), $time, $rows];
+		$this->queries[] = [trim($query), microtime(true) - $start, $rows];
+		return $result;
 	}
 
 	// The three hooks only note the query and abstain (null), so adminer still prints it.

@@ -305,8 +305,12 @@
 			}
 		}
 		// The server's own page (Select database) has no page in its path to be the toolbar's title,
-		// so its heading is, once parsed; the heading then hides as on every other page.
-		const heading = breadcrumb?.nextElementSibling;
+		// so its heading is, once parsed; the heading then hides as on every other page. Past the
+		// form and script adminer's ⌘K search puts between them.
+		let heading = breadcrumb?.nextElementSibling;
+		while (heading?.matches("#jump-form, script")) {
+			heading = heading.nextElementSibling;
+		}
 		if (
 			toolbar &&
 			!titled &&
