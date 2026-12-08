@@ -3265,19 +3265,28 @@ class DesktopContext implements Context
 	#[Then('the toolbar\'s search lists :items')]
 	public function toolbarSearchLists(string $items): void
 	{
-		$list = $this->page->locator(
-			// language=JQuery-CSS
-			'#breadcrumb .ad-toolbar #jump-list',
-		);
-		$list->waitFor(['state' => 'visible']);
-		$box = (array) $list->boundingBox();
-		$shown = array_map('trim', $list->locator(
-			// language=JQuery-CSS
-			'li > :first-child',
-		)->allTextContents());
 		$wanted = array_map('trim', explode(',', $items));
-		if (array_diff($wanted, $shown) !== [] || ($box['height'] ?? 0) < 20) {
-			throw new RuntimeException("the toolbar's search lists " . json_encode($shown) . ' in ' . json_encode($box) . ", not $items");
+		try {
+			// Results come in as adminer's jump.js finds them, so wait for them rather than read once.
+			$this->page->waitForFunction(
+				// language=JavaScript
+				"(wanted) => {
+					const list = document.querySelector('#breadcrumb .ad-toolbar #jump-list');
+					if (!list || list.getBoundingClientRect().height < 20) {
+						return false;
+					}
+					const shown = [...list.querySelectorAll('li > :first-child')].map((e) => e.textContent.trim());
+					return wanted.every((w) => shown.includes(w));
+				}",
+				$wanted,
+				['timeout' => 5000],
+			);
+		} catch (\Throwable) {
+			$shown = (string) $this->page->evaluate(
+				// language=JavaScript
+				"() => document.querySelector('#breadcrumb .ad-toolbar #jump-list')?.innerText ?? 'no list'",
+			);
+			throw new RuntimeException("the toolbar's search lists:\n$shown\nnot $items");
 		}
 	}
 
