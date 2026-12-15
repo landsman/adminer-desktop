@@ -8,8 +8,8 @@
   },
   "devDependencies": {
     "axe-core": "4.14.1",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009"
   }
 }
