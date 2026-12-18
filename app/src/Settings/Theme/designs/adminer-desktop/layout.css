@@ -29,6 +29,13 @@ body {
 	background: var(--ad-menu-bg);
 }
 
+/* Adminer 6.3.3 puts an empty <div aria-owns> before #content, to read the breadcrumb out
+   ahead of the main landmark. As a flex item it would add a second gutter; `contents` drops
+   its box and keeps it for screen readers, which `display: none` would not. */
+body > [aria-owns] {
+	display: contents;
+}
+
 /* The panels' corners are concentric with the window's: its radius less the gutter between
    them, so the gutter keeps its width round the corner instead of widening into it. Never
    tighter than the rest of the UI's corners, which is what a square-cornered window gets.
