@@ -444,16 +444,16 @@
         },
         {
             "name": "composer/semver",
-            "version": "3.6.0",
+            "version": "3.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://api.github.com/repos/composer/semver/zipball/b3f93f75858c53e9f064d1eacc6a8a00949ea643",
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643",
                 "shasum": ""
             },
             "require": {
@@ -505,7 +505,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.6.2"
             },
             "funding": [
                 {
@@ -517,7 +517,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00"
+            "time": "2026-12-15T21:34:37+00:00"
         },
         {
             "name": "composer/xdebug-handler",
@@ -754,21 +754,21 @@
         },
         {
             "name": "dresscode/dresscode",
-            "version": "v1.4.1",
+            "version": "v1.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dg/dresscode.git",
-                "reference": "0410f1d3dac26d32ddda219859d83747ac4e9d4d"
+                "reference": "0418cad850df60abdcf7e7390be5f77e43feb9ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dg/dresscode/zipball/0410f1d3dac26d32ddda219859d83747ac4e9d4d",
-                "reference": "0410f1d3dac26d32ddda219859d83747ac4e9d4d",
+                "url": "https://api.github.com/repos/dg/dresscode/zipball/0418cad850df60abdcf7e7390be5f77e43feb9ad",
+                "reference": "0418cad850df60abdcf7e7390be5f77e43feb9ad",
                 "shasum": ""
             },
             "require": {
                 "composer/semver": "^3.4",
-                "nette/command-line": "^2.0",
+                "nette/command-line": "^2.0.1",
                 "nette/neon": "^4.0",
                 "nette/schema": "^1.4 || ^2.0",
                 "nette/utils": "^4.1",
@@ -783,7 +783,7 @@
                 "nette/phpstan-rules": "^1.0",
                 "nette/tester": "^2.7",
                 "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.3",
+                "phpstan/phpstan": "^2.4",
                 "tracy/tracy": "^2.12"
             },
             "bin": [
@@ -833,9 +833,9 @@
             ],
             "support": {
                 "issues": "https://github.com/dg/dresscode/issues",
-                "source": "https://github.com/dg/dresscode/tree/v1.4.1"
+                "source": "https://github.com/dg/dresscode/tree/v1.4.2"
             },
-            "time": "2026-11-23T15:44:51+00:00"
+            "time": "2026-12-15T14:36:46+00:00"
         },
         {
             "name": "nette/command-line",
