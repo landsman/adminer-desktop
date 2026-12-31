@@ -40,8 +40,8 @@ done
 # The desktop plugin must prefill Server, or a Docker/remote database fails to connect with a
 # confusing Unix-socket error. This is also the proof it is our app answering, not a stray
 # process on the port: only our plugin rewrites the empty Server field to 127.0.0.1.
-# Either quote: adminer 6 writes this field's attributes with single ones.
-curl -s "$BASE/adminer.php" | grep -q 'name=.auth\[server\]. value=.127\.0\.0\.1.' || {
+# Either quote: adminer 6 writes this field's attributes with single ones; 6.3.3 puts aria-labelledby between name and value.
+curl -s "$BASE/adminer.php" | grep -q 'name=.auth\[server\].[^>]* value=.127\.0\.0\.1.' || {
 	echo "FAIL: not our app on $PORT, or the Server field is not prefilled with 127.0.0.1"; exit 1; }
 echo "ok: Server field prefilled"
 
